@@ -1,6 +1,6 @@
 # Setting Up Claude Code
 
-This page takes you from a computer with nothing on it to Claude Code installed, signed in, and the four agents from this repo ready to use. Do the sections in order; each one ends with a **You should now see** line so you can check before moving on. If you get a different result, the **If instead you see** line under it says what to do.
+This page takes you from a computer with nothing on it to Claude Code installed, signed in, and the four agents from this repo ready to use. Do the sections in order; each step has a picture of what your screen should look like, so you can check before moving on. If you get a different result, the **If instead you see** line under the picture says what to do.
 
 Every command here is copied from the [official Claude Code docs](https://code.claude.com/docs/en/setup) or from this repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`. When this page and the docs differ, the docs win; the links in each section take you to the exact page.
 
@@ -18,9 +18,11 @@ Three things to know:
 2. **Paste** with `Cmd + V` on macOS, `Ctrl + V` or right-click in PowerShell, `Ctrl + Shift + V` on Linux and WSL (plain `Ctrl + V` does not paste there).
 3. Nothing runs until you press **Enter**. If a command is still running and you want it to stop, press `Ctrl + C`.
 
-![A terminal with the prompt showing the folder and a command typed but not yet run](images/01-terminal-prompt.png)
+![Windows Terminal with PowerShell open and a prompt waiting](images/01-terminal-powershell.png)
 
-**You should now see:** a terminal window with a prompt and a blinking cursor, waiting for you to type.
+Once you have a prompt, you can type a command. Here one is typed but not yet run:
+
+![A terminal with the prompt showing the folder and a command typed but not yet run](images/02-terminal-prompt.png)
 
 **If instead you see** a black window that closes at once: open "Terminal" (or "Windows Terminal"), not "Command Prompt", from the Start menu, and keep it open.
 
@@ -48,15 +50,17 @@ curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del in
 
 (Homebrew users can run `brew install --cask claude-code`, WinGet users `winget install Anthropic.ClaudeCode`; those two do not auto-update.)
 
+The command looks like this when pasted, before you press Enter:
+
+![The install command pasted at the prompt](images/03-install-command.png)
+
 When the installer finishes, **open a new terminal window** and type:
 
 ```
 claude --version
 ```
 
-![claude --version printing the version number](images/02-claude-version.png)
-
-**You should now see:** a version number such as `2.1.296 (Claude Code)`.
+![claude --version printing the version number](images/04-claude-version.png)
 
 **If instead you see** `command not found: claude` or `'claude' is not recognized`: you are probably still in the old window; open a new terminal window and try again. If it still fails, follow [Fix your PATH](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation) in the docs.
 
@@ -68,9 +72,7 @@ Claude Code asks you to log in the first time it starts. You need a Claude subsc
 2. A **Login** menu appears. Choose **1. Claude account with subscription** (the default) and press Enter.
 3. Your browser opens the sign-in page. Sign in there and approve Claude Code. If the browser does not open (common on WSL), press `c` to copy the link, paste it into any browser yourself, and paste the code it gives you back into the terminal when it says "Paste code here if prompted".
 
-![The Login menu with "Claude account with subscription" selected](images/03-login-menu.png)
-
-**You should now see:** "Login successful" in the terminal, then the Claude Code prompt.
+![The Login menu with "Claude account with subscription" selected](images/05-login-menu.png)
 
 **If instead you see** the Login menu again, or "Not logged in": type `/login` and press Enter to start over, and check that you signed in with the account that holds the subscription. To check at any time, type `claude auth status` at the shell prompt.
 
@@ -84,11 +86,15 @@ cd ~/my-first-app
 claude
 ```
 
-The first time you start Claude Code in a new folder it asks whether you trust the files in it. For a folder you just made, choose **Yes, I trust this folder**. Then the welcome screen appears: the version, the model and your folder in the header, a `❯` prompt in the middle, and a status line at the bottom.
+![mkdir and cd run, then claude typed at the prompt](images/06-first-run-commands.png)
 
-![The Claude Code welcome screen in ~/my-first-app](images/04-welcome-screen.png)
+The first time you start Claude Code in a new folder it asks whether you trust the files in it. For a folder you just made, choose **Yes, I trust this folder** (the highlighted choice starts on "No, exit", so press the down arrow first, then Enter):
 
-**You should now see:** the header with the version and your folder name (`~/my-first-app`), and a `❯` prompt waiting for you.
+![The trust question with Yes, I trust this folder circled](images/07-trust-folder.png)
+
+Then the welcome screen appears: the version, the model and your folder in the header, a `❯` prompt in the middle, and a status line at the bottom.
+
+![The Claude Code welcome screen in ~/my-first-app](images/08-welcome-screen.png)
 
 **If instead you see** a different folder name in the header: type `/exit`, then `cd ~/my-first-app` and `claude` again. Claude Code only works in the folder you started it from.
 
@@ -104,16 +110,25 @@ cd claude-config
 ./install.sh
 ```
 
-`install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. Then check the agents are there:
+`install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. The `git clone` line looks like this before you press Enter:
+
+![git clone typed at the prompt](images/09-clone-command.png)
+
+Then check the agents are there (`ls` lists `evaluator.md helper.md planner.md worker.md`, plus a `USAGE.txt`):
 
 ```
 ls ~/.claude/agents
+```
+
+![ls listing the four agent files](images/10-ls-agents.png)
+
+Then start the helper:
+
+```
 claude --agent helper
 ```
 
-![claude --agent helper asking "Where are you?" ](images/05-helper-menu.png)
-
-**You should now see:** `ls` lists `evaluator.md helper.md planner.md worker.md`, and `claude --agent helper` opens with "Where are you right now?" and four numbered options; the header says `@helper` and your folder name.
+![claude --agent helper asking "Where are you?" ](images/11-helper-menu.png)
 
 **If instead you see** `No such file or directory` from `ls`: `install.sh` did not run; `cd claude-config` and run `./install.sh` again and read what it prints. If `claude --agent helper` says `Agent "helper" not found`: same fix. If the helper says the wiki is unreachable, run `uv --version`; the helper's wiki server needs [uv](https://docs.astral.sh/uv/), which `install.sh` names.
 
@@ -123,7 +138,7 @@ Type `/exit` to leave the helper. From here on, [Getting Started](Getting-Starte
 
 Claude Code asks before it does something outside its normal set: creating or changing a file, running a command. A **permission prompt** looks like this:
 
-![A permission prompt asking whether to create hello.txt, with Yes selected](images/06-permission-prompt.png)
+![A permission prompt asking whether to create hello.txt, with Yes selected](images/12-permission-prompt.png)
 
 Read the line that says what it wants to do. If it is inside your project folder and is what you asked for, press Enter to choose **Yes**. **No** (or `Esc`) stops it and lets you type something else. You never have to say yes.
 
@@ -133,8 +148,6 @@ Two safety habits:
 
 - Only start Claude Code in folders whose files you trust; that is what the "trust this folder" question is about.
 - Keep each project in its own folder. The agents read and write there and nowhere else.
-
-**You should now see:** when you ask Claude Code to make a file, either a prompt like the one above (manual mode) or the file simply created (auto mode), and the mode name at the bottom of the screen.
 
 **If instead you see** `⏸ plan mode on` and nothing gets written: press `Shift + Tab` until the bottom line says `auto mode on` or `accept edits on`.
 
