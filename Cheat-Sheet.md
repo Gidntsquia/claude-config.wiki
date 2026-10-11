@@ -14,5 +14,5 @@ Run these in your project folder; `/exit` leaves a finished agent. **`/compact`*
 - [ ] `git clone https://github.com/Gidntsquia/claude-config && cd claude-config && ./install.sh`
 - [ ] `claude --agent helper` (in a second terminal when stuck) shows its menu; [full setup page](Setting-Up-Claude-Code)
 
-**Pitfalls:** **1.** An hour away without `/compact`: cold cache, full price. **2.** One giant session: `plans/` is the memory; start fresh per task. **3.** Vague planner answers: the recommended option is fine. **4.** Hand fixes between runs: tell the worker or evaluator instead. **5.** Permission prompts and moving windows are normal.
+**Pitfalls:** **1.** An hour away without `/compact`: cold cache, full price. **2.** One giant session: start fresh per task; `plans/` remembers. **3.** Vague planner answers: the recommended option is fine. **4.** Hand fixes between runs: tell the worker instead. **5.** Permission prompts and moving windows are normal.
 Next: [Getting Started](Getting-Started) for the loop with pictures.
