@@ -90,7 +90,7 @@ claude
 
 The first time you start Claude Code in a new folder it asks whether you trust the files in it. For a folder you just made, choose **Yes, I trust this folder** (the highlighted choice starts on "No, exit", so press the down arrow first, then Enter):
 
-![The trust question with Yes, I trust this folder circled](images/07-trust-folder.png)
+![The trust question with Yes, I trust this folder boxed](images/07-trust-folder.png)
 
 Then the welcome screen appears: the version, the model and your folder in the header, a `❯` prompt in the middle, and a status line at the bottom.
 
