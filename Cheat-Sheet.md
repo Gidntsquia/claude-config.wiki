@@ -1,7 +1,8 @@
 ```
-idea ─▶ planner ─▶ plans/PLAN.md ─▶ worker ─▶ app + WORKER_NOTES.md ─▶ evaluator ─▶ plans/EVAL.md
-          ▲  verdict: replan                ▲  verdict: rerun worker                │
-          └─────────────────────────────────┴───────────────────────────────────────┘   verdict: ship ─▶ done 🎉
+idea ─▶ planner ─▶ PLAN.md ─▶ worker ─▶ app + WORKER_NOTES.md ─▶ evaluator ─▶ EVAL.md
+          ▲ verdict: replan           ▲ verdict: rerun worker                   │
+          └───────────────────────────┴─────────────────────────────────────────┘
+                                                        verdict: ship ─▶ done 🎉
 ```
 
 | Step | Type this (in your project folder; `/exit` leaves a finished agent) | You get |
