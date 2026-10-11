@@ -1,20 +1,18 @@
 ```
-idea ─▶ planner ─▶ PLAN.md ─▶ worker ─▶ app + WORKER_NOTES.md ─▶ evaluator ─▶ EVAL.md
-          ▲ verdict: replan           ▲ verdict: rerun worker                   │
-          └───────────────────────────┴──────────────────────  verdict: ship ─▶ done 🎉
+idea ─▶ planner ─▶ PLAN.md ─▶ worker ─▶ app + WORKER_NOTES.md ─▶ evaluator ─▶ EVAL.md ─▶ ship 🎉
+          ▲ verdict: replan ─────────────▲ verdict: rerun worker ─────────────────────┘
 claude --agent planner "<your idea>"                    8 menu questions → plans/PLAN.md
 claude --agent worker "."                               builds the app → plans/WORKER_NOTES.md
 claude --agent evaluator "."                            windows beside its questions → plans/EVAL.md
 claude --agent worker "."                               ↻ when EVAL.md says: rerun worker
 claude --agent planner "Replan based on plans/EVAL.md"  ↻ when EVAL.md says: replan
 ```
-Run these in your project folder; `/exit` leaves a finished agent; stuck? `claude --agent helper` in a second terminal. **`/compact`** = same task, shorter memory: when a session runs long, and **always before a break of an hour or more or a model switch**. **`/clear`** = new task, free. Must you re-explain the project? `/clear`; otherwise `/compact`.
+Run these in your project folder; `/exit` leaves a finished agent; stuck? `claude --agent helper` in a second terminal. **`/compact`** = same task, shorter memory: long session, and always before an hour-plus break. **`/clear`** = new task, free.
 
-**Setup checklist** ([the long version](Setting-Up-Claude-Code)):
-- [ ] Terminal open (macOS: `Cmd+Space`, Terminal · Windows: Start, Terminal · Linux: `Ctrl+Alt+T`); `claude --version` prints a version, else [install](https://code.claude.com/docs/en/setup)
-- [ ] `claude` once: pick **Claude account with subscription**, sign in in the browser, then `/exit`
+- [ ] Terminal open; `claude --version` prints a version (else [install it](https://code.claude.com/docs/en/setup))
+- [ ] `claude` once: pick **Claude account with subscription**, sign in in the browser, `/exit`
 - [ ] `git clone https://github.com/Gidntsquia/claude-config && cd claude-config && ./install.sh`
-- [ ] `ls ~/.claude/agents` lists four files and `claude --agent helper` shows its "Where are you?" menu
+- [ ] `claude --agent helper` shows its "Where are you?" menu ([full setup page](Setting-Up-Claude-Code))
 
-**Pitfalls:** **1.** Back after an hour without `/compact`: cold cache, everything re-read at full price. **2.** One giant session for everything: effectiveness falls, cost climbs; `plans/` is the memory. **3.** Vague answers to the planner: it only knows what you pick; the recommended option is fine. **4.** Fixing things by hand between runs: tell the worker (what you type wins) or the evaluator. **5.** A permission prompt or a moving window is normal: windows move by design; a prompt means it asks first.
+**Pitfalls:** **1.** An hour away without `/compact`: cold cache, full price. **2.** One giant session: `plans/` is the memory; start fresh per task. **3.** Vague planner answers: the recommended option is fine. **4.** Hand fixes between runs: tell the worker or the evaluator instead. **5.** A permission prompt or a moving window is normal: it asks first; windows move by design.
 Next: [Getting Started](Getting-Started) for the loop with pictures.
