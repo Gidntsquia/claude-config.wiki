@@ -20,9 +20,13 @@ Three things to know:
 
 ![Windows Terminal with PowerShell open and a prompt waiting](images/01-terminal-powershell.png)
 
-Once you have a prompt, you can type a command. Here one is typed but not yet run:
+Once you have a prompt, you can type a command. On Linux, WSL and macOS the prompt looks like `jaxon@pc:~$` (your name, your computer, the folder). Try typing `ls` (list the files in this folder); it runs only when you press Enter:
 
-![A terminal with the prompt showing the folder and a command typed but not yet run](images/02-terminal-prompt.png)
+```
+ls
+```
+
+![ls typed at the prompt, not yet run](images/02-terminal-prompt.png)
 
 **If instead you see** a black window that closes at once: open "Terminal" (or "Windows Terminal"), not "Command Prompt", from the Start menu, and keep it open.
 
@@ -54,7 +58,7 @@ The command looks like this when pasted, before you press Enter:
 
 ![The install command pasted at the prompt](images/03-install-command.png)
 
-When the installer finishes, **open a new terminal window** and type:
+When the installer finishes, **open a new terminal window**, type this and press Enter:
 
 ```
 claude --version
@@ -66,19 +70,20 @@ claude --version
 
 ## 3. Sign in
 
-Claude Code asks you to log in the first time it starts. You need a Claude subscription (Pro, Max, Team or Enterprise) or a Claude Console account. (docs: [quickstart → Log in](https://code.claude.com/docs/en/quickstart), [authentication](https://code.claude.com/docs/en/authentication))
+Claude Code asks you to log in the first time it starts, which happens in the next section (First run) when you start it in your project folder. You need a Claude subscription (Pro, Max, Team or Enterprise) or a Claude Console account. (docs: [quickstart → Log in](https://code.claude.com/docs/en/quickstart), [authentication](https://code.claude.com/docs/en/authentication))
 
-1. In the terminal, type `claude` and press Enter.
-2. A **Login** menu appears. Choose **1. Claude account with subscription** (the default) and press Enter.
-3. Your browser opens the sign-in page. Sign in there and approve Claude Code. If the browser does not open (common on WSL), press `c` to copy the link, paste it into any browser yourself, and paste the code it gives you back into the terminal when it says "Paste code here if prompted".
+When the **Login** menu appears:
 
-![The Login menu with "Claude account with subscription" selected](images/05-login-menu.png)
+1. **1. Claude account with subscription** is already selected; press Enter.
+2. Your browser opens the sign-in page. Sign in there and approve Claude Code. If the browser does not open (common on WSL), press `c` to copy the link, paste it into any browser yourself, and paste the code it gives you back into the terminal when it says "Paste code here if prompted".
 
-**If instead you see** the Login menu again, or "Not logged in": type `/login` and press Enter to start over, and check that you signed in with the account that holds the subscription. To check at any time, type `claude auth status` at the shell prompt.
+![The Login menu with "1. Claude account with subscription" selected](images/05-login-menu.png)
+
+**If instead you see** the Login menu again, or "Not logged in": type `/login` and press Enter to start over, and check that you signed in with the account that holds the subscription. To check at any time, type `claude auth status` at the shell prompt. To see this menu again later, type `/login` inside Claude Code.
 
 ## 4. First run
 
-Claude Code works inside one folder at a time: your project folder. Make one and start Claude Code in it.
+Claude Code works inside one folder at a time: your project folder. Make one and start Claude Code in it: type each line and press Enter after it.
 
 ```
 mkdir -p ~/my-first-app
@@ -86,13 +91,13 @@ cd ~/my-first-app
 claude
 ```
 
-![mkdir and cd run, then claude typed at the prompt](images/06-first-run-commands.png)
+![mkdir and cd run, one per line, then claude typed on the third line](images/06-first-run-commands.png)
 
 The first time you start Claude Code in a new folder it asks whether you trust the files in it. For a folder you just made, choose **Yes, I trust this folder** (the highlighted choice starts on "No, exit", so press the down arrow first, then Enter):
 
 ![The trust question with Yes, I trust this folder boxed](images/07-trust-folder.png)
 
-Then the welcome screen appears: the version, the model and your folder in the header, a `❯` prompt in the middle, and a status line at the bottom.
+If you are not signed in yet, the Login menu from section 3 appears now; do section 3. Then the welcome screen appears: the version, the model and your folder in the header, a `❯` line near the bottom where you type, and a status line under it.
 
 ![The Claude Code welcome screen in ~/my-first-app](images/08-welcome-screen.png)
 
@@ -104,17 +109,20 @@ Type `/exit` (or press `Ctrl + D` twice) to leave Claude Code and get back to th
 
 The four agents (planner, worker, evaluator, helper) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them. You need **git**; `git --version` tells you whether it is installed (macOS and Windows offer to install it; on Linux use your package manager). (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
 
+Go back to your home folder first (`cd ~`), so the repo is not cloned inside your project. Type each line and press Enter after it:
+
 ```
+cd ~
 git clone https://github.com/Gidntsquia/claude-config
 cd claude-config
 ./install.sh
 ```
 
-`install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. The `git clone` line looks like this before you press Enter:
+`install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. After `cd ~`, the `git clone` line looks like this before you press Enter:
 
-![git clone typed at the prompt](images/09-clone-command.png)
+![cd ~ run, then git clone typed at the prompt](images/09-clone-command.png)
 
-Then check the agents are there (`ls` lists `evaluator.md helper.md planner.md worker.md`, plus a `USAGE.txt`):
+When `./install.sh` has finished you are still in `~/claude-config`. Check the agents are there (`ls` lists `USAGE.txt evaluator.md helper.md planner.md worker.md`):
 
 ```
 ls ~/.claude/agents
@@ -122,9 +130,10 @@ ls ~/.claude/agents
 
 ![ls listing the four agent files](images/10-ls-agents.png)
 
-Then start the helper:
+Then go back to your project folder and start the helper (it greets you with "Start." on its own):
 
 ```
+cd ~/my-first-app
 claude --agent helper
 ```
 
@@ -136,11 +145,17 @@ Type `/exit` to leave the helper. From here on, [Getting Started](Getting-Starte
 
 ## 6. Permissions and safety
 
-Claude Code asks before it does something outside its normal set: creating or changing a file, running a command. A **permission prompt** looks like this:
+Claude Code asks before it does something outside its normal set: creating or changing a file, running a command. To see one, start `claude` in `~/my-first-app` and type this at the `❯` line, then press Enter:
+
+```
+Create a file named hello.txt containing the single line: hello
+```
+
+A **permission prompt** appears:
 
 ![A permission prompt asking whether to create hello.txt, with Yes selected](images/12-permission-prompt.png)
 
-Read the line that says what it wants to do. If it is inside your project folder and is what you asked for, press Enter to choose **Yes**. **No** (or `Esc`) stops it and lets you type something else. You never have to say yes.
+Read the line that says what it wants to do. If it is inside your project folder and is what you asked for, press Enter to choose **Yes**. **3. No** (or `Esc`) stops it and lets you type something else. You never have to say yes. (If you said yes, `hello.txt` is now in `~/my-first-app`; delete it or leave it, it does no harm.)
 
 How often it asks depends on the **permission mode**, shown at the bottom of the screen (`⏵⏵ auto mode on`, `⏸ manual mode on`, `⏵⏵ accept edits on`). Press `Shift + Tab` to cycle through them. The agents in this repo set their own mode. (docs: [permission modes](https://code.claude.com/docs/en/permission-modes), [permissions](https://code.claude.com/docs/en/permissions))
 

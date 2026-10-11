@@ -6,14 +6,14 @@ Words in **bold** the first time they appear are explained in the [Glossary and 
 
 ## 1. Make a folder for the app
 
-Each project lives in its own folder. The agents read and write files there and nowhere else.
+Each project lives in its own folder. The agents read and write files there and nowhere else. This page uses `~/my-first-app`, the same folder as the setup page (`mkdir -p` does nothing if it already exists). Type each line and press Enter after it:
 
 ```
-mkdir -p ~/files/tip-calculator
-cd ~/files/tip-calculator
+mkdir -p ~/my-first-app
+cd ~/my-first-app
 ```
 
-The first time an agent starts in a new folder, Claude Code asks whether you trust it. Pick **Yes**.
+The first time an agent starts in a new folder, Claude Code asks whether you trust it. Pick **Yes, I trust this folder** (picture in [Setting Up Claude Code, section 4](Setting-Up-Claude-Code#4-first-run)).
 
 **If instead you see** `No such file or directory`: the `mkdir -p` line did not run; paste both lines again, one at a time, and press Enter after each.
 
@@ -24,18 +24,20 @@ Three commands, one after the other, each from inside the project folder. Each o
 ### The planner asks you questions
 
 ```
-claude --agent planner "A tip calculator: type a bill and a tip percent, see the tip and the total"
+claude --agent planner "."
 ```
 
-The planner asks a few menu questions. Each option is a suggestion; the one marked **(Recommended)** is a safe pick. Press the option's number to choose it, and press Enter to move on. The tabs above the question show how many questions are left.
+The `"."` means "no idea yet, ask me": the planner's first question is then **What should this first app be?**, with a few app ideas to pick from. (Once you have your own idea, put it in the quotes instead: `claude --agent planner "A tip calculator"`.)
 
-![The planner's first menu question with the recommended option selected](images/13-planner-first-menu.png)
+The planner asks a few menu questions. Each option is a suggestion; the one marked **(Recommended)** is a safe pick. Press the option's number to choose it, and press Enter to move on. The tabs above the question show how many questions are left. This page picks the recommended **1. Personal to-do / task tracker**:
+
+![The planner's first menu question, What should this first app be?, with 1. Personal to-do / task tracker (Recommended) selected](images/13-planner-first-menu.png)
 
 **If instead you see** a permission prompt about reading or listing files: press Enter for **Yes**; the planner only reads your folder. If you see `Agent "planner" not found`, the config repo is not installed: go back to [Setting Up Claude Code, section 5](Setting-Up-Claude-Code#5-install-this-config-repo).
 
-When it finishes it has written `plans/PLAN.md`, the **spec**: a list of what the app must do (its **acceptance criteria**). Its last line names the next command.
+When it finishes (two rounds of four questions) it has written `plans/PLAN.md`, the **spec**: a list of what the app must do (its **acceptance criteria**). Its last line names the next command: `Wrote plans/PLAN.md; build it with claude --agent worker "."`.
 
-![The planner's closing line: wrote plans/PLAN.md, build it with the worker](images/14-planner-done.png)
+![The planner's closing line: Wrote plans/PLAN.md; build it with claude --agent worker "."](images/14-planner-done.png)
 
 **If instead you see** another question: answer it; the planner asks up to eight. If it stops with an error, type `/exit` and run the same planner command again; it continues from what it has.
 
@@ -45,13 +47,13 @@ When it finishes it has written `plans/PLAN.md`, the **spec**: a list of what th
 claude --agent worker "."
 ```
 
-The worker reads the spec and builds the app. It may ask for permission to run a command; read what it wants to run and say yes when it is inside your project folder. While it works you see what it is doing and a spinner with the elapsed time; several minutes is normal.
+Type `/exit` to leave the planner first, then run this. The worker reads the spec and builds the app. It may ask for permission to run a command; read what it wants to run and say yes when it is inside your project folder. While it works you see what it is doing and a spinner with the elapsed time; several minutes is normal.
 
 ![The worker running: the command it is running and the spinner](images/15-worker-running.png)
 
 **If instead you see** a permission prompt: read the command; if it is inside your project folder press Enter for **Yes**. If the screen is still for more than ten minutes with no spinner, press Enter once; if nothing changes, type `/exit` and run the worker command again.
 
-It ends by listing each acceptance criterion as met or not and telling you to run the evaluator.
+It ends by listing what it checked and what it did not, and its last line says to run the evaluator: `Run claude --agent evaluator "." next.`
 
 ![The worker finishing: each criterion listed and the evaluator command named](images/16-worker-done.png)
 
@@ -63,15 +65,19 @@ It ends by listing each acceptance criterion as met or not and telling you to ru
 claude --agent evaluator "."
 ```
 
-The evaluator asks if you are ready, then opens the app in a window **beside** its question and asks whether it works. It moves windows on purpose so you can see both at once.
+Type `/exit` to leave the worker first, then run this. The evaluator asks if you are ready (`Ready for me to move windows and start?` → **Yes**), then opens the app in a window **beside** its question and asks whether it works. It moves windows on purpose so you can see both at once.
 
 ![The running app placed next to the evaluator's question](images/17-evaluator-beside-question.png)
 
 **If instead you see** only the terminal: the app window may be behind it; look at the taskbar for a new browser window. If the evaluator says it could not open the app, answer **Doesn't work** and say so; that goes into `plans/EVAL.md` for the worker.
 
-Answer honestly: **Works**, **Doesn't work**, or **Not what I meant**. The evaluator writes your answers and a verdict to `plans/EVAL.md`. To read it, type `/exit`, then `head -20 plans/EVAL.md`.
+Answer honestly: **Works**, **Doesn't work**, or **Not what I meant**. The evaluator writes your answers and a verdict to `plans/EVAL.md`. To read it, type `/exit`, then:
 
-![plans/EVAL.md after a ship verdict](images/18-eval-md.png)
+```
+head -20 plans/EVAL.md
+```
+
+![head -20 plans/EVAL.md: the first line is the title, the second is Verdict: ship](images/18-eval-md.png)
 
 **If instead you see** `No such file or directory`: the evaluator did not finish; run `claude --agent evaluator "."` again and answer its questions to the end.
 
@@ -105,9 +111,9 @@ Small changes you ask for during the evaluator's questions go straight into the 
 claude --agent helper
 ```
 
-The helper asks where you are (never used Claude Code, first project, stuck, or just a question) and guides one step at a time. It answers only from the agent files, this wiki and the official docs, and tells you when it cannot find an answer. Before the first agent run it offers to open a second terminal with the command already typed, so you only press Enter.
+The helper asks where you are (never used Claude Code, first project, stuck, or just a question) and guides one step at a time. It answers only from the agent files, this wiki and the official docs, and tells you when it cannot find an answer. Before the first agent run it offers to open a second terminal in your project folder with the command already typed (`claude --agent planner "."`, or your idea in the quotes), so you only press Enter.
 
-![The second terminal with the planner command typed and not yet run](images/19-second-terminal.png)
+![The second terminal with claude --agent planner "." typed and not yet run](images/19-second-terminal.png)
 
 **If instead you see** no new window: the helper tells you the command instead; copy it into a terminal of your own in the project folder.
 
