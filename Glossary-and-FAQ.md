@@ -76,3 +76,5 @@ From the official docs ([How Claude Code uses prompt caching](https://code.claud
 **What is the "trust this folder" question?** Claude Code asks once per new folder whether you trust the code in it before it reads or runs anything there. For a folder you just made, choose "Yes, I trust this folder".
 
 **Can I keep the helper open while the agents run?** Yes, that is the idea: helper in one terminal, agents in another. The helper can open that second terminal for you with the next command typed in but not run.
+
+Next: [Getting Started](Getting-Started) to run the loop, or `claude --agent helper` to ask anything else.

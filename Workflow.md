@@ -134,3 +134,5 @@ Small changes you ask for during the eval are added to the spec and go to the wo
 ## Keeping this page honest
 
 Run `helper-mcp/stamp-wiki` after editing this page or an agent file. It rewrites the `Last synced` line at the top with today's date and a short fingerprint of each agent file. The helper runs `workflow_status` at the start of every session and tells the user when the fingerprints no longer match.
+
+Next: [Cheat Sheet](Cheat-Sheet) for the loop on one screen, or [Glossary and FAQ](Glossary-and-FAQ) for the words used here.
