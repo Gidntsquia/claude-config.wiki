@@ -7,7 +7,7 @@ claude --agent evaluator "."                            windows beside its quest
 claude --agent worker "."                               ↻ when EVAL.md says: rerun worker
 claude --agent planner "Replan based on plans/EVAL.md"  ↻ when EVAL.md says: replan
 ```
-Run these in your project folder; `/exit` leaves a finished agent. **`/compact`** = same task, shorter memory: long session, and always before an hour-plus break. **`/clear`** = new task, free.
+Run these in your project folder; `/exit` leaves a finished agent. **`/compact`** = same task, shorter memory. **`/clear`** = new task, free.
 
 - [ ] Windows only: WSL installed, Terminal opens an Ubuntu tab ([Setting Up WSL](Setting-Up-WSL))
 - [ ] Terminal open; `claude --version` prints a version (else [install it](https://code.claude.com/docs/en/setup))
