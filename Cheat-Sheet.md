@@ -7,7 +7,7 @@ claude --agent evaluator "."                            windows beside its quest
 claude --agent worker "."                               ↻ when EVAL.md says: rerun worker
 claude --agent planner "Replan based on plans/EVAL.md"  ↻ when EVAL.md says: replan
 ```
-Run these in your project folder; `/exit` leaves a finished agent. **`/compact`** = same task, shorter memory. **`/clear`** = new task, free.
+In your project folder. `/exit` leaves an agent; **`/compact`** = same task, shorter memory; **`/clear`** = new task.
 
 - [ ] Windows only: WSL installed, Terminal opens an Ubuntu tab ([Setting Up WSL](Setting-Up-WSL))
 - [ ] Terminal open; `claude --version` prints a version (else [install it](https://code.claude.com/docs/en/setup))
@@ -15,5 +15,5 @@ Run these in your project folder; `/exit` leaves a finished agent. **`/compact`*
 - [ ] `git clone https://github.com/Gidntsquia/claude-config && cd claude-config && ./install.sh`
 - [ ] `claude --agent helper` (in a second terminal when stuck) shows its menu; [full setup page](Setting-Up-Claude-Code)
 
-**Pitfalls:** **1.** An hour away without `/compact`: cold cache, full price. **2.** One giant session: start fresh per task. **3.** Vague planner answers: pick the recommended option. **4.** Don't hand-fix between runs; tell the worker. **5.** Permission prompts and moving windows are normal.
+**Pitfalls:** **1.** An hour away without `/compact`: cold cache, full price. **2.** One giant session: start fresh per task. **3.** Vague planner answers: pick the recommended option. **4.** Don't hand-fix between runs; tell the worker. **5.** Permission prompts are normal.
 Next: [Getting Started](Getting-Started), the loop with pictures.
