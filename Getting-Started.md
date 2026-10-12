@@ -27,11 +27,11 @@ Three commands, one after the other, each from inside the project folder. Each o
 claude --agent planner "."
 ```
 
-The `"."` means "no idea yet, ask me": the planner's first question is then **What should this first app be?**, with a few app ideas to pick from. (Once you have your own idea, put it in the quotes instead: `claude --agent planner "A tip calculator"`.)
+The `"."` means "no idea yet, ask me": the planner's first question is then **What should this first app do?**, with a few app ideas to pick from. (Once you have your own idea, put it in the quotes instead: `claude --agent planner "A tip calculator"`.)
 
 The planner asks a few menu questions. Each option is a suggestion; the one marked **(Recommended)** is a safe pick. Press the option's number to choose it, and press Enter to move on. The tabs above the question show how many questions are left. This page picks the recommended **1. Personal to-do / task tracker**:
 
-![The planner's first menu question, What should this first app be?, with 1. Personal to-do / task tracker (Recommended) selected](images/13-planner-first-menu.png)
+![The planner's first menu question, What should this first app do?, with 1. Personal to-do / task tracker (Recommended) selected](images/13-planner-first-menu.png)
 
 **If instead you see** a permission prompt about reading or listing files: press Enter for **Yes**; the planner only reads your folder. If you see `Agent "planner" not found`, the config repo is not installed: go back to [Setting Up Claude Code, section 5](Setting-Up-Claude-Code#5-install-this-config-repo).
 
@@ -53,7 +53,7 @@ Type `/exit` to leave the planner first, then run this. The worker reads the spe
 
 **If instead you see** a permission prompt: read the command; if it is inside your project folder press Enter for **Yes**. If the screen is still for more than ten minutes with no spinner, press Enter once; if nothing changes, type `/exit` and run the worker command again.
 
-It ends by listing what it checked and what it did not, and its last line says to run the evaluator: `Run claude --agent evaluator "." next.`
+It ends by listing what it checked and what it did not, and its last line names the next command: `Next step: run claude --agent evaluator ".".`
 
 ![The worker finishing: each criterion listed and the evaluator command named](images/16-worker-done.png)
 

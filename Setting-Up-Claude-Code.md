@@ -20,7 +20,7 @@ Three things to know:
 
 ![Windows Terminal with an Ubuntu tab open and a prompt waiting](images/01-terminal-ubuntu.png)
 
-Once you have a prompt, you can type a command. The prompt looks like `jaxon@pc:~$` (your name, your computer, the folder). Try typing `ls` (list the files in this folder); it runs only when you press Enter:
+Once you have a prompt, you can type a command. The prompt looks like `jaxon@Jaxon-PC:~$` (your name, your computer, the folder). Try typing `ls` (list the files in this folder); it runs only when you press Enter:
 
 ```
 ls
