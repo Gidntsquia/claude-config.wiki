@@ -87,7 +87,7 @@ head -20 plans/EVAL.md
 |---|---|---|
 | `ship` | Everything works. You are done. | Nothing. Enjoy the app. |
 | `rerun worker` | Close, but some things need fixing. The list is in `plans/EVAL.md`. | `/exit`, then `claude --agent worker "."` again, then the evaluator again. |
-| `replan` | What you asked for changed in a big way. | `/exit`, then `claude --agent planner "."` and answer its questions again. |
+| `replan` | What you asked for changed in a big way. The evaluator's last line says: replan with `claude --agent planner "Replan based on plans/EVAL.md"`. | `/exit`, then run exactly that: `claude --agent planner "Replan based on plans/EVAL.md"`, and answer its questions. |
 
 Small changes you ask for during the evaluator's questions go straight into the spec under `## Amendments`; the worker picks them up on its next run.
 

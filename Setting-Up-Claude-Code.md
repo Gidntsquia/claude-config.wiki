@@ -9,18 +9,18 @@ Every command here is copied from the [official Claude Code docs](https://code.c
 A **terminal** is a window where you type a command, press Enter, and read what comes back. Claude Code runs inside it. (docs: [terminal guide](https://code.claude.com/docs/en/terminal-guide))
 
 - **macOS:** press `Cmd + Space`, type `Terminal`, press Enter.
-- **Windows:** press the Windows key, type `Terminal`, press Enter. The window that opens is Windows Terminal running PowerShell (its prompt starts with `PS C:\`). If you use WSL, pick your Linux distribution from the tab's `v` menu instead.
+- **Windows:** press the Windows key, type `Terminal`, press Enter. Terminal opens an Ubuntu tab if you followed [Setting Up WSL](Setting-Up-WSL); everything on this page is typed there.
 - **Linux:** press `Ctrl + Alt + T`, or find "Terminal" in your applications.
 
 Three things to know:
 
 1. The **prompt** is the line waiting for you to type. It usually shows which folder you are in (for example `~/my-first-app`; `~` means your home folder).
-2. **Paste** with `Cmd + V` on macOS, `Ctrl + V` or right-click in PowerShell, `Ctrl + Shift + V` on Linux and WSL (plain `Ctrl + V` does not paste there).
+2. **Paste** with `Cmd + V` on macOS, `Ctrl + Shift + V` on Linux and in the Ubuntu tab on Windows (plain `Ctrl + V` does not paste there).
 3. Nothing runs until you press **Enter**. If a command is still running and you want it to stop, press `Ctrl + C`.
 
-![Windows Terminal with PowerShell open and a prompt waiting](images/01-terminal-powershell.png)
+![Windows Terminal with an Ubuntu tab open and a prompt waiting](images/01-terminal-ubuntu.png)
 
-Once you have a prompt, you can type a command. On Linux, WSL and macOS the prompt looks like `jaxon@pc:~$` (your name, your computer, the folder). Try typing `ls` (list the files in this folder); it runs only when you press Enter:
+Once you have a prompt, you can type a command. The prompt looks like `jaxon@pc:~$` (your name, your computer, the folder). Try typing `ls` (list the files in this folder); it runs only when you press Enter:
 
 ```
 ls
@@ -28,31 +28,19 @@ ls
 
 ![ls typed at the prompt, not yet run](images/02-terminal-prompt.png)
 
-**If instead you see** a black window that closes at once: open "Terminal" (or "Windows Terminal"), not "Command Prompt", from the Start menu, and keep it open.
+**If instead you see** a prompt starting with `PS C:\` on Windows: that tab is not Ubuntu. Open an Ubuntu tab from the `v` menu next to `+`, or finish [Setting Up WSL](Setting-Up-WSL) first.
 
 ## 2. Install Claude Code
 
 Copy the one line for your system, paste it into the terminal, press Enter and wait. The installer shows no progress while it downloads; that is normal. (docs: [Set up Claude Code](https://code.claude.com/docs/en/setup))
 
-**macOS, Linux, WSL:**
+**macOS, Linux, and the Ubuntu tab on Windows:**
 
 ```
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-**Windows PowerShell:**
-
-```
-irm https://claude.ai/install.ps1 | iex
-```
-
-**Windows CMD:**
-
-```
-curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
-```
-
-(Homebrew users can run `brew install --cask claude-code`, WinGet users `winget install Anthropic.ClaudeCode`; those two do not auto-update.)
+(Homebrew users can run `brew install --cask claude-code`; it does not auto-update.)
 
 The command looks like this when pasted, before you press Enter:
 
@@ -66,7 +54,7 @@ claude --version
 
 ![claude --version printing the version number](images/04-claude-version.png)
 
-**If instead you see** `command not found: claude` or `'claude' is not recognized`: you are probably still in the old window; open a new terminal window and try again. If it still fails, follow [Fix your PATH](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation) in the docs.
+**If instead you see** `command not found: claude`: you are probably still in the old window; open a new terminal window and try again. If it still fails, follow [Fix your PATH](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation) in the docs.
 
 ## 3. Sign in
 
@@ -107,7 +95,7 @@ Type `/exit` (or press `Ctrl + D` twice) to leave Claude Code and get back to th
 
 ## 5. Install this config repo
 
-The four agents (planner, worker, evaluator, helper) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them. You need **git**; `git --version` tells you whether it is installed (macOS and Windows offer to install it; on Linux use your package manager). (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
+The four agents (planner, worker, evaluator, helper) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them. You need **git**; `git --version` tells you whether it is installed (macOS offers to install it; on Linux use your package manager; on Windows, [Setting Up WSL](Setting-Up-WSL) section 4 installs it). (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
 
 Go back to your home folder first (`cd ~`), so the repo is not cloned inside your project. Type each line and press Enter after it:
 

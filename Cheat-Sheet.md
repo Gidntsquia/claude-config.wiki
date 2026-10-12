@@ -9,6 +9,7 @@ claude --agent planner "Replan based on plans/EVAL.md"  ↻ when EVAL.md says: r
 ```
 Run these in your project folder; `/exit` leaves a finished agent. **`/compact`** = same task, shorter memory: long session, and always before an hour-plus break. **`/clear`** = new task, free.
 
+- [ ] Windows only: WSL installed, Terminal opens an Ubuntu tab ([Setting Up WSL](Setting-Up-WSL))
 - [ ] Terminal open; `claude --version` prints a version (else [install it](https://code.claude.com/docs/en/setup))
 - [ ] `claude` once: pick **Claude account with subscription**, sign in in the browser, `/exit`
 - [ ] `git clone https://github.com/Gidntsquia/claude-config && cd claude-config && ./install.sh`
