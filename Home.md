@@ -15,4 +15,10 @@ Stuck or curious? Open a second terminal and run `claude --agent helper`. It ask
 
 ![The status line showing the project name, git branch, model, and 5-hour usage](statusline.png)
 
+### Plane theme
+
+Prefer a plane to the squid? Add `export CLAUDE_STATUSLINE_THEME=plane` to your shell profile (or run `./install.sh --theme plane`), then open a new terminal. The squid becomes ✈️ and the easter eggs turn into aviation ones. Run `bash ~/.claude/statusline.sh --preview plane` to see them all.
+
+![The status line with the plane theme: a plane before the project name](plane-statusline.png)
+
 Next: [Setting Up WSL](Setting-Up-WSL) (Windows) or [Setting Up Claude Code](Setting-Up-Claude-Code) (Mac/Linux) if nothing is installed yet, otherwise [Getting Started](Getting-Started).
