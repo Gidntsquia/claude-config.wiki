@@ -8,6 +8,7 @@ Welcome to the claude-config wiki: a beginner's guide to the planner → worker 
 - **[Workflow](Workflow)**: what each agent does, writes and never does, in its own words.
 - **[Cheat Sheet](Cheat-Sheet)**: one screen: the loop, the commands, `/compact` vs `/clear`, the five biggest pitfalls.
 - **[Glossary and FAQ](Glossary-and-FAQ)**: plain definitions, the golden context window, the cache rules, and the questions beginners ask.
+- **[Context Trimming](Context-Trimming)**: settings that cut what loads into every session, and how to undo them.
 
 Stuck or curious? Open a second terminal and run `claude --agent helper`. It asks where you are and helps from there.
 
