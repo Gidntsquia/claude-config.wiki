@@ -75,6 +75,8 @@ From the official docs ([How Claude Code uses prompt caching](https://code.claud
 
 **What is the "trust this folder" question?** Claude Code asks once per new folder whether you trust the code in it before it reads or runs anything there. For a folder you just made, choose "Yes, I trust this folder".
 
+**The "New MCP server found in this project" question keeps coming back.** In a fresh folder that is not a git repo, Claude Code ignores `.claude/settings.local.json` when deciding MCP approval, so your answer is never kept. Fix: run `git init` in the folder, add `.claude/settings.local.json` to `.gitignore`, start `claude` again and answer the one-time "trust this folder" prompt. After that the MCP approval sticks. Planners: when a plan sets up a fresh folder, include the `git init` step. (Seen on Claude Code 2.1.309.)
+
 **Can I keep the helper open while the agents run?** Yes, that is the idea: helper in one terminal, agents in another. The helper can open that second terminal for you with the next command typed in but not run.
 
 Next: [Getting Started](Getting-Started) to run the loop, or `claude --agent helper` to ask anything else.
