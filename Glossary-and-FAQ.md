@@ -49,6 +49,8 @@ From the official docs ([How Claude Code uses prompt caching](https://code.claud
 
 **I'm leaving for lunch, what do I do?** Type `/compact` in any session you'll come back to. After an hour away the cache is cold, and your first message back would re-read the whole conversation at full price; after a compact it re-reads only the summary. (Cache rules above; docs: costs → "Cache misses".)
 
+**The worker hit the usage limit.** It schedules its own relaunch via `/run-agent` for when the window resets, writes a `## Stopped at usage limit` handoff section in `plans/WORKER_NOTES.md`, commits, and stops; the relaunched worker reads that section first (if it says `not scheduled`, run `/run-agent worker after window` yourself). (worker.md "At the usage limit".)
+
 **The worker says it's done, now what?** Type `/exit` to leave the worker, then `claude --agent evaluator "."`. The worker's last message says exactly that. (Workflow → The worker → How it ends.)
 
 **The evaluator said "rerun worker".** Type `/exit`, then `claude --agent worker "."` again. It reads `plans/EVAL.md` first and fixes what it lists. (USAGE.txt; worker.md: "If `plans/EVAL.md` exists, fix what it lists first.")
