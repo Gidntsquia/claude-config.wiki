@@ -2,6 +2,16 @@
 
 On a Mac or Linux? Skip this page and go to [Setting Up Claude Code](Setting-Up-Claude-Code).
 
+**The short way:** once this page gives you an Ubuntu tab and [Setting Up Claude Code](Setting-Up-Claude-Code) sections 2 to 4 give you a signed-in `claude`, the rest is one sentence. Start `claude` in the Ubuntu tab and paste:
+
+```
+Install https://github.com/Gidntsquia/claude-config following its INSTALL.md
+```
+
+Say yes to the terminal setup and new Windows Terminal tabs open Ubuntu with tmux and 4 Claude panes in your projects folder. Without WSL, the same sentence in Git Bash installs the agents, skills and settings, and says it skipped the status line and the tmux setup, which need WSL.
+
+> **Manual install.** The sections below are the by-hand steps for WSL itself; the config repo's manual steps are in [Setting Up Claude Code, section 5](Setting-Up-Claude-Code#5-install-this-config-repo).
+
 Claude Code on Windows runs best inside **WSL** (Windows Subsystem for Linux): a real Ubuntu Linux that lives inside Windows and opens as a tab in Windows Terminal. This page gets you from plain Windows to an Ubuntu tab you can type in. Do the sections in order. Each step has a picture of what your screen should look like; if you get something different, the **If instead you see** line says what to do.
 
 Every command here is copied from the official docs, linked at the section that uses it. When this page and the docs differ, the docs win. If something goes wrong that this page does not cover, see the [WSL troubleshooting page](https://learn.microsoft.com/windows/wsl/troubleshooting).

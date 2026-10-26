@@ -1,5 +1,13 @@
 # Setting Up Claude Code
 
+**Already have Claude Code installed and signed in?** Start `claude` and paste this one sentence:
+
+```
+Install https://github.com/Gidntsquia/claude-config following its INSTALL.md
+```
+
+Claude clones the repo, asks four questions (projects folder, terminal setup, status line, settings), installs it without overwriting your own settings, checks it, and shows you around. Then go to [Getting Started](Getting-Started). If you don't have Claude Code yet, do sections 1 to 4 below first, then section 5 is that same sentence.
+
 This page takes you from a computer with nothing on it to Claude Code installed, signed in, and the four agents from this repo ready to use. Do the sections in order; each step has a picture of what your screen should look like, so you can check before moving on. If you get a different result, the **If instead you see** line under the picture says what to do.
 
 Every command here is copied from the [official Claude Code docs](https://code.claude.com/docs/en/setup) or from this repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`. When this page and the docs differ, the docs win; the links in each section take you to the exact page.
@@ -97,20 +105,27 @@ Type `/exit` (or press `Ctrl + D` twice) to leave Claude Code and get back to th
 
 The four agents (planner, worker, evaluator, helper) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them. You need **git**; `git --version` tells you whether it is installed (macOS offers to install it; on Linux use your package manager; on Windows, [Setting Up WSL](Setting-Up-WSL) section 4 installs it). (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
 
-Go back to your home folder first (`cd ~`), so the repo is not cloned inside your project. Type each line and press Enter after it:
+In the project folder from section 4, start `claude` and paste:
 
 ```
-cd ~
-git clone https://github.com/Gidntsquia/claude-config
-cd claude-config
-./install.sh
+Install https://github.com/Gidntsquia/claude-config following its INSTALL.md
 ```
 
-`install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. After `cd ~`, the `git clone` line looks like this before you press Enter:
+Claude checks for git, clones the repo to `~/.claude-config`, and asks four questions. If you're not sure, pick the first answer each time; it's the recommended one. It then runs `./install.sh`, runs `./install.sh --check` (every line should say PASS or SKIP) and gives you a short tour. Type `/exit` when it's done.
 
-![cd ~ run, then git clone typed at the prompt](images/09-clone-command.png)
+> **Manual install.** To do it by hand instead, type each line and press Enter after it:
+>
+> ```
+> cd ~
+> git clone https://github.com/Gidntsquia/claude-config ~/.claude-config
+> cd ~/.claude-config
+> ./install.sh --projects ~/files --terminal --statusline squid --settings merge
+> ./install.sh --check
+> ```
+>
+> `install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. `./install.sh --help` explains each flag.
 
-When `./install.sh` has finished you are still in `~/claude-config`. Check the agents are there (`ls` lists `USAGE.txt evaluator.md helper.md planner.md worker.md`):
+Check the agents are there (`ls` lists `evaluator.md helper.md planner.md` and the rest):
 
 ```
 ls ~/.claude/agents
@@ -127,7 +142,7 @@ claude --agent helper
 
 ![claude --agent helper asking "Where are you?" ](images/11-helper-menu.png)
 
-**If instead you see** `No such file or directory` from `ls`: `install.sh` did not run; `cd claude-config` and run `./install.sh` again and read what it prints. If `claude --agent helper` says `Agent "helper" not found`: same fix. If the helper says the wiki is unreachable, run `uv --version`; the helper's wiki server needs [uv](https://docs.astral.sh/uv/), which `install.sh` names.
+**If instead you see** `No such file or directory` from `ls`: `install.sh` did not run; run `cd ~/.claude-config && ./install.sh` and read what it prints. If `claude --agent helper` says `Agent "helper" not found`: same fix. If the helper says the wiki is unreachable, run `uv --version`; the helper's wiki server needs [uv](https://docs.astral.sh/uv/), which `install.sh` names.
 
 Type `/exit` to leave the helper. From here on, [Getting Started](Getting-Started) walks you through your first project.
 
