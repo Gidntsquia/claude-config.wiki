@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-10-11 | planner=8f0fa989c680, worker=23c9996f6e7f, evaluator=8732e483a46b, USAGE=ceb3c50b25e1 -->
+<!-- Last synced: 2026-10-29 | planner=58c32545d275, worker=713e47ee4f9b, evaluator=16cea50c205a, USAGE=2a0fb48ec377 -->
 # The workflow: planner → worker → evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You run each one yourself, in a fresh session, with one command.
@@ -85,6 +85,8 @@ forbidden: the plan is assumed correct`.
 > Answer one question: does the work do what the user wanted? The user judges. Put each thing
 > in front of them already open, in the right state, one at a time, and ask questions they answer
 > by looking. Anything beyond looking is too much. Never edit source.
+
+**Nothing shows before its question.** Every item is opened through `win-app.sh --hidden` (or `term-open.sh` for a terminal): a WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint, and `win.sh show` brings it on screen only when the question is up. `flash-test.sh <firefox|code|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29: firefox `frames: 0 over 20 launches, max hide 16 ms`; code `frames: 0 over 20 launches, max hide 0 ms`; wt `frames: 0 over 20 launches, max hide 16 ms`. So no app needed the fallback of opening as a tab in your own window. The "taskbar frames" the tool also prints for code/wt are the active-button highlight of whatever window had focus fading, not a new button.
 
 It first asks `"Ready for me to move windows and start?"`, options `"Yes" / "Not yet"`. Then one question per item. The answers are always:
 
