@@ -88,6 +88,21 @@ forbidden: the plan is assumed correct`.
 
 **Nothing shows before its question.** Every item is opened through `win-app.sh --hidden` (or `term-open.sh` for a terminal): a WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint, and `win.sh show` brings it on screen only when the question is up. `flash-test.sh <firefox|code|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29: firefox `frames: 0 over 20 launches, max hide 16 ms`; code `frames: 0 over 20 launches, max hide 0 ms`; wt `frames: 0 over 20 launches, max hide 16 ms`. So no app needed the fallback of opening as a tab in your own window. The "taskbar frames" the tool also prints for code/wt are the active-button highlight of whatever window had focus fading, not a new button.
 
+**When an item does not open.** Every failed open prints one line that names its cause, and the evaluator retries twice with a fresh title. If the third open fails too it opens nothing else: it quotes the line in that item's question together with the item's path or URL, and goes on to the next item. While a full-screen game runs it retries nothing and gives you the path with the game line.
+
+| Line | Exit | Meaning |
+|---|---|---|
+| `not hidden: title not loaded within Ns (want '<t>'; hidden N window(s): ...)` | 1 | the page or file did not load under that title |
+| `not hidden: VS Code update pending, restart VS Code` | 1 | no window came and `old_Code.exe` sits beside `Code.exe` |
+| `not hidden: <App> dialog: <its text>` | 1 | the app answered with a dialog; it is closed, never shown |
+| `not <verb>: error: <message>` | 1 | a PowerShell error inside `winctl.ps1` |
+| `not shown: blank window <HWND>` | 1 | the window holds no item (title is only the app's name) |
+| `not shown: window <HWND> covered by ...` / `not topmost` / `overlaps terminal` | 1 | the window is not the top one at its place |
+| `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` / `win.sh me` found 0 or 2+ windows |
+| `not hidden: a full-screen game is running` | 3 | game guard; also written to `~/.cache/claude-config/game-deferred.log` |
+
+`open-streak.sh [n=10] [firefox|code]` proves the openers: per app it opens a token file hidden, shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, code 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so).
+
 It first asks `"Ready for me to move windows and start?"`, options `"Yes" / "Not yet"`. Then one question per item. The answers are always:
 
 > - Every AskUserQuestion label, question and description starts with a capital letter. Standard answers are exactly `Works`, `Doesn't work`, `Not what I meant`, plus free text. EVAL.md quotes the user's words as typed.
