@@ -99,6 +99,7 @@ forbidden: the plan is assumed correct`.
 | `not shown: blank window <HWND>` | 1 | the window holds no item (title is only the app's name) |
 | `not shown: window <HWND> covered by ...` / `not topmost` / `overlaps terminal` | 1 | the window is not the top one at its place |
 | `not shown: window <HWND> opened as '<title>' now shows '<other title>' (another page was opened in it)` | 1 | a link clicked elsewhere loaded into the hidden window; the window is left alone, the item is reopened |
+| `not shown: show started <time> did not finish within 100s (Windows did not run the helper)` | 1 | `evshow.sh wait` waited for a show that had started; before this line it prints `wait: show started <time> is still running after 8s ...` and keeps waiting, so a slow start is not reopened as a second window |
 | `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` / `win.sh me` found 0 or 2+ windows |
 | `not hidden: a full-screen game is running` | 3 | game guard; also written to `~/.cache/claude-config/game-deferred.log` |
 
