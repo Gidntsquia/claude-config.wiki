@@ -97,13 +97,14 @@ forbidden: the plan is assumed correct`.
 | `not hidden: <App> dialog: <its text>` | 1 | the app answered with a dialog; it is closed, never shown |
 | `not <verb>: error: <message>` | 1 | a PowerShell error inside `winctl.ps1` |
 | `not shown: blank window <HWND>` | 1 | the window holds no item (title is only the app's name) |
-| `not shown: window <HWND> covered by ...` / `not topmost` / `overlaps terminal` | 1 | the window is not the top one at its place |
+| `not shown: window <HWND> covered by ...` / `not topmost` (`...; hidden again`) | 1 | the window is not the top one at its place; it is taken off the screen again, nothing stays visible |
+| `not shown: window <HWND> would overlap terminal <HWND> (...); it stays hidden` | 1 | the terminal lies over the item's place and could not be moved (`evshow.sh` moves a maximized terminal to its place first) |
 | `not shown: window <HWND> opened as '<title>' now shows '<other title>' (another page was opened in it)` | 1 | a link clicked elsewhere loaded into the hidden window; the window is left alone, the item is reopened |
 | `not shown: show started <time> did not finish within 100s (Windows did not run the helper)` | 1 | `evshow.sh wait` waited for a show that had started; before this line it prints `wait: show started <time> is still running after 8s ...` and keeps waiting, so a slow start is not reopened as a second window |
 | `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` / `win.sh me` found 0 or 2+ windows |
 | `not hidden: a full-screen game is running` | 3 | game guard; also written to `~/.cache/claude-config/game-deferred.log` |
 
-`open-streak.sh [n=10] [firefox|code]` proves the openers: per app it opens a token file hidden, shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, code 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so).
+`open-streak.sh [n=10] [firefox|code]` proves the openers: per app it opens a token file hidden, shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, code 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so). The test windows let mouse clicks through to the window underneath, so it can run while you use the screen.
 
 It first asks `"Ready for me to move windows and start?"`, options `"Yes" / "Not yet"`. Then one question per item. The answers are always:
 
