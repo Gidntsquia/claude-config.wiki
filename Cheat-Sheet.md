@@ -1,13 +1,24 @@
 ```
-idea ─▶ planner ─▶ PLAN.md ─▶ worker ─▶ app + WORKER_NOTES.md ─▶ evaluator ─▶ EVAL.md ─▶ ship 🎉
-          ▲ verdict: replan ─────────────▲ verdict: rerun worker ─────────────────────┘
-claude --agent planner "<your idea>"                    8 menu questions → plans/PLAN.md
-claude --agent worker "."                               builds the app → plans/WORKER_NOTES.md
-claude --agent evaluator "."                            windows beside its questions → plans/EVAL.md
-claude --agent worker "."                               ↻ when EVAL.md says: rerun worker
-claude --agent planner "Replan based on plans/EVAL.md"  ↻ when EVAL.md says: replan
+idea  >  planner  >  PLAN.md  >  worker  >  app + WORKER_NOTES.md  >  evaluator  >  EVAL.md  >  ship 🎉
+             verdict replan: back to the planner      verdict rerun worker: back to the worker
+
+claude --agent planner "<your idea>"                    menu questions, writes plans/PLAN.md
+claude --agent worker "."                               builds the app, writes plans/WORKER_NOTES.md
+claude --agent evaluator "."                            windows beside its questions, writes plans/EVAL.md
+claude --agent evaluator "phone"                        the same eval as pictures in the chat
+claude --agent worker "."                               when EVAL.md says: rerun worker
+claude --agent planner "Replan based on plans/EVAL.md"  when EVAL.md says: replan
+claude --agent assistant                                runs your tmux sessions: status, launch, send, close, retile
+
+/run-agent worker "."                                   replace this tmux pane's session with the worker
+/run-agent worker "." in 2h                             the same at a time (at 9pm, tomorrow at 1am, after window)
+/run-agent evaluator "." confirm                        ask before replacing the pane
+/run-agent worker "." window                            open it in a new tmux window instead
+/run-agent planner "a" + planner "b"                    several runs side by side in one new window
+run-agent jobs | run-agent cancel | run-agent clean     list scheduled runs, drop one, delete old job files
+guard status | guard allow 2h | guard usage             usage-guard: today's count, lift the limit for 2h, token use
 ```
-In your project folder. `/exit` leaves an agent; **`/compact`** = same task, shorter memory; **`/clear`** = new task.
+In your project folder. In tmux, the `/run-agent` line an agent ends with is the handoff: it replaces the session, so you skip `/exit`. Elsewhere, `/exit` leaves an agent and you type the next `claude --agent` line. **`/compact`** = same task, shorter memory; **`/clear`** = new task.
 
 - [ ] Windows only: WSL installed, Terminal opens an Ubuntu tab ([Setting Up WSL](Setting-Up-WSL))
 - [ ] Terminal open; `claude --version` prints a version (else [install it](https://code.claude.com/docs/en/setup))
