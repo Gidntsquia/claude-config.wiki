@@ -86,14 +86,22 @@ forbidden: the plan is assumed correct`.
 > in front of them already open, in the right state, one at a time, and ask questions they answer
 > by looking. Anything beyond looking is too much. Never edit source.
 
-**Nothing shows before its question.** Every item is opened through `win-app.sh --hidden` (or `term-open.sh` for a terminal): a WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint, and `win.sh show` brings it on screen only when the question is up. `flash-test.sh <firefox|code|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29: firefox `frames: 0 over 20 launches, max hide 16 ms`; code `frames: 0 over 20 launches, max hide 0 ms`; wt `frames: 0 over 20 launches, max hide 16 ms`. So no app needed the fallback of opening as a tab in your own window. The "taskbar frames" the tool also prints for code/wt are the active-button highlight of whatever window had focus fading, not a new button.
+**Nothing shows before its question.** Every item is opened through `win-app.sh --hidden` (or `term-open.sh` for a terminal): a WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint, and `win.sh show` brings it on screen only when the question is up. `flash-test.sh <firefox|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29: firefox `frames: 0 over 20 launches, max hide 16 ms`; wt `frames: 0 over 20 launches, max hide 16 ms`. So no app needed the fallback of opening as a tab in your own window. The "taskbar frames" the tool also prints for wt are the active-button highlight of whatever window had focus fading, not a new button.
+
+**Files are shown as pages in Firefox; VS Code is never opened.** A `.md`, log, text or source file is turned into one self-contained HTML page by `file-page.sh "<path>" [A-B]` and opened in Firefox like any other item. A `.md` is rendered (headings, lists, tables, code blocks, links, images; relative links and images resolve against the file's folder); any other file is plain monospace text with line numbers, and `A-B` shows only those lines under their real numbers. Every page starts with the file's absolute path and its modified time in ET; a file over 2 MB shows its last 5,000 lines under `showing last 5000 of <N> lines`. The helper prints one of two lines:
+
+- `page: <html path>|<title>`: the page was written under the session's state dir; the title is `<file name> fp-<6 random characters>`, and the evaluator opens it with `win-app.sh --hidden --title "<title>" firefox "<html path>"`.
+- `not built: <reason>` (exit 1): nothing was written.
+
+The page is a snapshot: it is built anew for every open. A `.md` that exists on GitHub still opens as its GitHub URL.
 
 **When an item does not open.** Every failed open prints one line that names its cause, and the evaluator retries twice with a fresh title. If the third open fails too it opens nothing else: it quotes the line in that item's question together with the item's path or URL, and goes on to the next item. While a full-screen game runs it retries nothing and gives you the path with the game line.
 
 | Line | Exit | Meaning |
 |---|---|---|
-| `not hidden: title not loaded within Ns (want '<t>'; hidden N window(s): ...)` | 1 | the page or file did not load under that title |
-| `not hidden: VS Code update pending, restart VS Code` | 1 | no window came and `old_Code.exe` sits beside `Code.exe` |
+| `not hidden: title not loaded within Ns (want '<t>'; hidden N window(s): ...)` | 1 | the page did not load under that title |
+| `not opened: VS Code is retired; use file-page.sh "<path>"` | 2 | `win-app.sh code ...` in any mode: VS Code is never started; the file is shown as a file page in Firefox instead |
+| `not built: <reason>` | 1 | `file-page.sh` could not build the page (missing, a folder, unreadable, binary, bad line range); the evaluator quotes the line and gives the file's path in its question |
 | `not hidden: <App> dialog: <its text>` | 1 | the app answered with a dialog; it is closed, never shown |
 | `not <verb>: error: <message>` | 1 | a PowerShell error inside `winctl.ps1` |
 | `not shown: blank window <HWND>` | 1 | the window holds no item (title is only the app's name) |
@@ -101,10 +109,10 @@ forbidden: the plan is assumed correct`.
 | `not shown: window <HWND> would overlap terminal <HWND> (...); it stays hidden` | 1 | the terminal lies over the item's place and could not be moved (`evshow.sh` moves a maximized terminal to its place first) |
 | `not shown: window <HWND> opened as '<title>' now shows '<other title>' (another page was opened in it)` | 1 | a link clicked elsewhere loaded into the hidden window; the window is left alone, the item is reopened |
 | `not shown: show started <time> did not finish within 100s (Windows did not run the helper)` | 1 | `evshow.sh wait` waited for a show that had started; before this line it prints `wait: show started <time> is still running after 8s ...` and keeps waiting, so a slow start is not reopened as a second window |
-| `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` / `win.sh me` found 0 or 2+ windows |
+| `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` found 0 or 2+ windows, or `win.sh me` found none (of 2+ terminals holding its marker, `me` takes the foreground one, else the topmost, and adds `me: took <HWND> of <N>`) |
 | `not hidden: a full-screen game is running` | 3 | game guard; also written to `~/.cache/claude-config/game-deferred.log` |
 
-`open-streak.sh [n=10] [firefox|code]` proves the openers: per app it opens a token file hidden, shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, code 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so). The test windows let mouse clicks through to the window underneath, so it can run while you use the screen.
+`open-streak.sh [n=10] [firefox|page]` proves the openers: per app it opens a token file hidden (`page` builds a token `.md` through `file-page.sh` first and opens that page in Firefox), shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, page 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so). The test windows let mouse clicks through to the window underneath, so it can run while you use the screen.
 
 It first asks `"Ready for me to move windows and start?"`, options `"Yes" / "Not yet"`. Then one question per item. The answers are always:
 
