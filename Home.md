@@ -1,3 +1,5 @@
+# claude-config Wiki
+
 Welcome to the claude-config wiki: a beginner's guide to the planner → worker → evaluator workflow.
 
 **Start here:** Windows → [Setting Up WSL](Setting-Up-WSL), then [Setting Up Claude Code](Setting-Up-Claude-Code) · Mac/Linux → [Setting Up Claude Code](Setting-Up-Claude-Code)
@@ -8,6 +10,7 @@ Welcome to the claude-config wiki: a beginner's guide to the planner → worker 
 - **[Workflow](Workflow)**: what each agent does, writes and never does, in its own words.
 - **[Cheat Sheet](Cheat-Sheet)**: one screen: the loop, the commands, `/compact` vs `/clear`, the five biggest pitfalls.
 - **[Glossary and FAQ](Glossary-and-FAQ)**: plain definitions, the golden context window, the cache rules, and the questions beginners ask.
+- **[Updating](Updating)**: move an older install to the latest release and keep your own edits.
 - **[Context Trimming](Context-Trimming)**: settings that cut what loads into every session, and how to undo them.
 
 Stuck or curious? Open a second terminal and run `claude --agent helper`. It asks where you are and helps from there.
@@ -18,7 +21,7 @@ Stuck or curious? Open a second terminal and run `claude --agent helper`. It ask
 
 ### Plane theme
 
-Prefer a plane to the squid? Add `export CLAUDE_STATUSLINE_THEME=plane` to your shell profile (or run `./install.sh --theme plane`), then open a new terminal. The squid becomes ✈️ and the easter eggs turn into aviation ones. Run `bash ~/.claude/statusline.sh --preview plane` to see them all.
+Prefer a plane to the squid? Add `export CLAUDE_STATUSLINE_THEME=plane` to your shell profile (or run `./install.sh --statusline plane`), then open a new terminal. The squid becomes ✈️ and the easter eggs turn into aviation ones. Run `bash ~/.claude/statusline.sh --preview plane` to see them all.
 
 ![The status line with the plane theme: a plane before the project name](plane-statusline.png)
 

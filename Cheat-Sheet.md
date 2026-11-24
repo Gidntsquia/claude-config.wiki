@@ -1,3 +1,5 @@
+# Cheat Sheet
+
 ```
 idea  >  planner  >  PLAN.md  >  worker  >  app + WORKER_NOTES.md  >  evaluator  >  EVAL.md  >  ship 🎉
              verdict replan: back to the planner      verdict rerun worker: back to the worker

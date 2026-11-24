@@ -8,7 +8,7 @@ Install https://github.com/Gidntsquia/claude-config following its INSTALL.md
 
 Claude clones the repo, asks four questions (projects folder, terminal setup, status line, settings), installs it without overwriting your own settings, checks it, and shows you around. Then go to [Getting Started](Getting-Started). If you don't have Claude Code yet, do sections 1 to 4 below first, then section 5 is that same sentence.
 
-This page takes you from a computer with nothing on it to Claude Code installed, signed in, and the four agents from this repo ready to use. Do the sections in order; each step has a picture of what your screen should look like, so you can check before moving on. If you get a different result, the **If instead you see** line under the picture says what to do.
+This page takes you from a computer with nothing on it to Claude Code installed, signed in, and the agents from this repo ready to use. Do the sections in order; each step has a picture of what your screen should look like, so you can check before moving on. If you get a different result, the **If instead you see** line under the picture says what to do.
 
 Every command here is copied from the [official Claude Code docs](https://code.claude.com/docs/en/setup) or from this repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`. When this page and the docs differ, the docs win; the links in each section take you to the exact page.
 
@@ -103,7 +103,7 @@ Type `/exit` (or press `Ctrl + D` twice) to leave Claude Code and get back to th
 
 ## 5. Install this config repo
 
-The four agents (planner, worker, evaluator, helper) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them. You need **git**; `git --version` tells you whether it is installed (macOS offers to install it; on Linux use your package manager; on Windows, [Setting Up WSL](Setting-Up-WSL) section 4 installs it). (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
+The agents (planner, worker, evaluator, helper and four more) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them. You need **git**; `git --version` tells you whether it is installed (macOS offers to install it; on Linux use your package manager; on Windows, [Setting Up WSL](Setting-Up-WSL) section 4 installs it). (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
 
 In the project folder from section 4, start `claude` and paste:
 
@@ -123,7 +123,7 @@ Claude checks for git, clones the repo to `~/.claude-config`, and asks four ques
 > ./install.sh --check
 > ```
 >
-> `install.sh` creates symlinks from `~/.claude` into the cloned folder, so keep the folder where it is. `./install.sh --help` explains each flag.
+> `install.sh` creates symlinks from `~/.claude` into the cloned folder. If you move the folder later, run `./install.sh` from its new place and it points every link there. `./install.sh --help` explains each flag.
 
 Check the agents are there (`ls` lists `evaluator.md helper.md planner.md` and the rest):
 
@@ -131,7 +131,7 @@ Check the agents are there (`ls` lists `evaluator.md helper.md planner.md` and t
 ls ~/.claude/agents
 ```
 
-![ls listing the four agent files](images/10-ls-agents.png)
+![ls listing the agent files](images/10-ls-agents.png)
 
 Then go back to your project folder and start the helper (it greets you with "Start." on its own):
 
@@ -143,6 +143,15 @@ claude --agent helper
 ![claude --agent helper asking "Where are you?" ](images/11-helper-menu.png)
 
 **If instead you see** `No such file or directory` from `ls`: `install.sh` did not run; run `cd ~/.claude-config && ./install.sh` and read what it prints. If `claude --agent helper` says `Agent "helper" not found`: same fix. If the helper says the wiki is unreachable, run `uv --version`; the helper's wiki server needs [uv](https://docs.astral.sh/uv/), which `install.sh` names.
+
+**On a Mac**, four things can come up during the install:
+
+- `install.sh` stops with `python3` or `tmux` missing and prints the command for each: `xcode-select --install` for python3 and `brew install tmux` for tmux (Homebrew is at [brew.sh](https://brew.sh)). It changes nothing before it stops, so run the command and then `./install.sh` again.
+- If [iTerm2](https://iterm2.com) is installed, the terminal setup adds a profile named "Claude tmux" under Settings > Profiles. Without iTerm2 it skips the profile; run `tmux-quad` in Terminal instead.
+- If the prompt shows boxes where icons should be, install the font: `brew install --cask font-jetbrains-mono-nerd-font`.
+- If a "Keychain Not Found" window ever appears, click Cancel. Don't click "Reset To Defaults": it makes a new login keychain and can cut you off from your saved passwords.
+
+If a session prints `usage-guard: script missing ... run ./install.sh`, do what it says: `cd ~/.claude-config && ./install.sh`. This happens after the folder moved or an update stopped halfway, and the installer repairs the links. To move an older install to the latest release, see [Updating](Updating).
 
 Type `/exit` to leave the helper. From here on, [Getting Started](Getting-Started) walks you through your first project.
 

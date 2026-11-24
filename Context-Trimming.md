@@ -9,7 +9,7 @@ The same night I also:
 - Set `"workflowKeywordTriggerEnabled": false`.
 - Added `skillOverrides`, which also works on built-in skills. Each skill takes one of four values:
   - `"on"` (the default): listed with its description.
-  - `"name-only"`: listed by name only, a few tokens each. Claude or I (`/name`) can still invoke it. I use this for `pdf`, `pptx`, `xlsx`, and `docx`: I rarely need them, and their names say what they do.
+  - `"name-only"`: listed by name only, a few tokens each. Claude or I (`/name`) can still invoke it. I use this for skills I call a few times a month, where the name says what the skill does.
   - `"user-invocable-only"`: hidden from Claude, but `/name` still works. I use this for my own skills and for `schedule`, `init`, `simplify`, and `security-review`.
   - `"off"`: hidden from both. I use this for everything else I don't use, such as `loop`, `code-review`, the browser and computer-use skills, and `deep-research`.
 
@@ -17,6 +17,23 @@ The same night I also:
 - Removed the `CLAUDE.md` rule "Re-read a file immediately before Edit if a previous Edit failed on string match." The Edit tool already reports a mismatch, so the rule cost tokens without changing behavior.
 - Shortened the descriptions in my auto-memory index (`~/.claude/projects/*/memory/MEMORY.md`, not in this repo) to about 8 words each, since the full detail is in each memory file. `CLAUDE.local.md` stays a separate file because it holds per-machine notes and is gitignored.
 - Emptied the ai-sandbox auto-memory, which loaded in every session there. I deleted two stale memories (orchestration reports, the second-device week). I moved the agent memories into agent-eval-experiment's project memory and the config memories into this repo's project memory. `CLAUDE.md` now has a one-line pointer to this repo instead.
+
+## The v1.3.0 trims
+
+v1.3.0 ships these for everyone who installs with `--settings replace` or `merge`. Each row gives the line in `settings.json` that brings the item back. After a change, restart Claude Code.
+
+| Trimmed | Setting now | To turn it back on |
+|---|---|---|
+| `update-config`, `claude-api`, `run`, `claude-approvals` skills | `"<name>": "name-only"` in `skillOverrides` | delete the line, or set it to `"on"` |
+| `ship-local`, `steward` skills | `"<name>": "user-invocable-only"` in `skillOverrides` | delete the line, or set it to `"on"` |
+| `docx`, `pdf`, `pptx`, `xlsx` skills | `"anthropic-skills:<name>": "off"` in `skillOverrides` | set it to `"name-only"` or `"on"` |
+| frontend-design plugin | `"frontend-design@claude-plugins-official": false` in `enabledPlugins` | set it to `true` |
+| easel server | `{"serverName": "easel"}` in `deniedMcpServers` | delete that entry |
+| Claude in Chrome server | `{"serverName": "claude-in-chrome"}` in `deniedMcpServers` | delete that entry |
+
+With `"name-only"` the skill still works when Claude or you call it by name. With `"user-invocable-only"` only `/name` typed by you starts it. With `"off"` neither does.
+
+If you installed with `--settings merge`, your own value for any of these lines wins over the repo's, so a skill you turned on stays on.
 
 **Restore point:** the git tag `pre-trim-2026-10-08` marks the config before any of this trimming. If something breaks, run `git checkout pre-trim-2026-10-08 -- settings.json` (or the whole tree) and restart Claude Code.
 

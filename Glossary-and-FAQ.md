@@ -4,7 +4,7 @@
 
 - **Terminal**: the black window where you type commands. On Windows this setup uses Windows Terminal running Linux (WSL); on a Mac, Terminal or iTerm2.
 - **Claude Code**: a program that runs in the terminal. You tell it what you want in plain words; it reads, writes and runs code for you.
-- **Agent**: a Claude Code session with a fixed set of instructions and a fixed job. Here there are four: planner, worker, evaluator and helper. `claude --agent <name>` starts one.
+- **Agent**: a Claude Code session with a fixed set of instructions and a fixed job. Here there are eight. Planner, worker, evaluator and helper run the main loop; researcher, report-writer, report-checker and assistant do side jobs. `claude --agent <name>` starts one.
 - **Spec**: the written description of what to build and how to tell it is right. The planner writes it to `plans/PLAN.md`.
 - **Acceptance criterion**: one checkable sentence in the spec, e.g. "the total updates as you type". The worker builds until each is met; the evaluator checks each one.
 - **Verdict**: the evaluator's one-word result in `plans/EVAL.md`: `ship` (done), `rerun worker` (fix what is listed), or `replan` (go back to the planner).
