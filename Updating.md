@@ -8,6 +8,16 @@ update my claude-config to the latest release, following https://github.com/Gidn
 
 Claude finds your clone, tells you what changed, pulls the release, runs `./install.sh` and then `./install.sh --check`. The last line of the check should be `all checks passed`. Restart any Claude Code session that was open, so it loads the new agents and settings.
 
+## What 1.3 adds
+
+1.3 makes the planner, worker and evaluator loop better by adding three things to it. 1.3 is a release candidate for now, so the sentence above installs v1.2.1 until 1.3 is published.
+
+- run-agent: when an agent finishes, it prints one line that starts the next agent for you. Paste it and the planner hands over to the worker, or the worker to the evaluator, right away or at a time you pick.
+- Phone modes: you can follow and check the work from your phone. The evaluator sends each thing it wants you to look at as a picture in the chat.
+- The usage guard: it stops a worker that is about to start too many Claude runs at once, so your allowance lasts longer. It is the first of several guardrails planned.
+- Planner, worker and evaluator fixes: the planner looks up facts it doesn't know, the worker keeps going when a command is refused, and the evaluator no longer flashes windows open before you are ready.
+- Stability: updating an install that has your own changes is now tested. A few things are still checked by hand, and the changelog's Known issues lists them.
+
 The rest of this page says what happens to things you changed. The short answer: they stay.
 
 ## Your own edits
