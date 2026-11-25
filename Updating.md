@@ -24,7 +24,7 @@ Say you changed a permission rule in `settings.json` and the release changed the
 
 Claude then runs `bin/resolve-kept-edits.py`, which keeps both sides:
 
-- In `settings.json`, a value you changed keeps your value. Every key and list entry the release added is added beside it. The file still parses as JSON.
+- In `settings.json`, a value you changed keeps your value. Every key and list entry the release added is added beside it. A list entry you both changed, such as a hook command, stays one entry with your value, so no hook runs twice. The file still parses as JSON.
 - In any other file, your lines and the release's lines both stay, yours first.
 
 It prints `resolved <file>` for each file. If it prints `LEFT <file>`, one side deleted the file or the file is not text; Claude stops and asks you about it.
