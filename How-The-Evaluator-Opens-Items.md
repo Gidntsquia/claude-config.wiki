@@ -1,10 +1,14 @@
 # How the Evaluator Opens Items
 
-The [Workflow](Workflow) page says what the evaluator does. This page has the detail of how it opens each item on the desktop: hidden first, shown when its question is up.
+The [Workflow](Workflow) page says what the evaluator does. This page has the detail of how it opens each item on the desktop: nothing on screen first, shown when its question is up. The evaluator runs the same commands on a Windows PC (WSL) and on a Mac. `install.sh` links the tools for the computer it runs on: `local-tools/common/` everywhere, plus `local-tools/wsl/` or `local-tools/macos/`.
 
 ## Nothing shows before its question
 
-Every item is opened through `win-app.sh --hidden`, or `term-open.sh` for a terminal. A WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint. `win.sh show` brings it on screen only when the question is up. After you answer the readiness question, `evshow.sh` brings the first item on screen and its question follows within a few seconds.
+Every item is opened through `win-app.sh --hidden`, or `term-open.sh` for a terminal.
+
+### On Windows (WSL)
+
+A WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint. `win.sh show` brings it on screen only when the question is up. After you answer the readiness question, `evshow.sh` brings the first item on screen and its question follows within a few seconds.
 
 `flash-test.sh <firefox|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29:
 
@@ -12,6 +16,23 @@ Every item is opened through `win-app.sh --hidden`, or `term-open.sh` for a term
 - wt: `frames: 0 over 20 launches, max hide 16 ms`
 
 So no app needed the fallback of opening as a tab in your own window. The tool also prints "taskbar frames" for wt. Those are the active-button highlight of whatever window had focus as it fades. No new button appears.
+
+### On a Mac
+
+The openers only write the item down. They print `hidden: <id> 0 0 <title> (deferred)` or `opened <Title> id=<id> (deferred)` and open nothing, so there is nothing to hide. The window is opened at its show:
+
+- Web items open in one Firefox that belongs to the run: `firefox -new-instance -profile <state dir>/ff`, with the first-run pages off. Your own Firefox is a different instance and is never scripted, moved or closed. A window is touched only while its name still holds the item's title.
+- Terminal items open as an iTerm2 window running `tmux attach -t <Title>`, or a Terminal.app window when iTerm2 is not installed.
+- The terminal takes the left 51% of the main display below the menu bar and the item takes the rest. The keyboard goes back to the terminal, and the line is `shown: <id> <title> L T W H`.
+- The old item closes at each show. `evshow.sh end` puts the terminal back where it was and ends the run's Firefox by its process id.
+- The proof picture is a headless-Firefox picture of the item at its shown size. For a terminal item it is the pane's text (`tmux capture-pane`) as a file page.
+- `evshow.sh noflash` prints `no-flash: not measured (macOS)`: no window exists before its show, so there is nothing to time.
+
+The Mac tools use bash 3.2, `osascript` and `python3` only. They need no Accessibility or Screen Recording permission. The first show makes macOS ask once whether your terminal may control Firefox (and iTerm2); answer Allow.
+
+Without `/Applications/Firefox.app` the item opens in Safari and the show prints `browser: Safari (Firefox recommended: full features)`. A file page is opened with `open -a Safari`, because Safari will not load a local file from AppleScript. The window is then found by its title, and only when it holds that one page: a page Safari added as a tab to a window of yours is never moved or closed. A found window is placed and closed by id like a Firefox one. If Safari does not answer AppleScript within 10 seconds, or the page has no window of its own, the line is `shown: safari unplaced <title>` and the page is yours to close. Safari takes no picture either way.
+
+Measured on a 1440x900 Mac, 2026-11-25: the first item, with the run's Firefox starting cold, was on screen 6.8 s after the show started. A terminal item after it took 5.4 s. With Firefox off the lookup path, Safari starting cold showed a file page in 4 s.
 
 ## Files are shown as pages in Firefox
 
@@ -45,12 +66,18 @@ Every failed open prints one line that names its cause, and the evaluator retrie
 | `not shown: window <HWND> would overlap terminal <HWND> (...); it stays hidden` | 1 | The terminal lies over the item's place and could not be moved. `evshow.sh` moves a maximized terminal to its place first. |
 | `not shown: window <HWND> opened as '<title>' now shows '<other title>' (another page was opened in it)` | 1 | A link clicked elsewhere loaded into the hidden window. The window is left alone and the item is reopened. |
 | `not shown: show started <time> did not finish within 100s (Windows did not run the helper)` | 1 | `evshow.sh wait` waited for a show that had started. Before this line it prints `wait: show started <time> is still running after 8s ...` and keeps waiting, so a slow start is not reopened as a second window. |
+| `not shown: osascript: <its text>` | 1 | Mac. macOS refused or did not answer, for example the Automation permission was denied or its prompt was left open. The text is macOS's own. |
+| `not opened: <its text>` | 1 | Mac, `term-open.sh`. The terminal app refused AppleScript. |
+| `not captured: ...` | 1 | Mac, `screen-capture.sh`. A whole-screen picture needs the Screen Recording permission, which the tools do not ask for. The item's own picture is the proof. |
+| `refused: window <id> was not opened by this session` | 1 | A window id the session never gave out. The window is left alone. |
 | `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` found 0 or 2+ windows, or `win.sh me` found none. Of 2+ terminals holding its marker, `me` takes the foreground one, else the topmost, and adds `me: took <HWND> of <N>`. |
 | `not hidden: a full-screen game is running` | 3 | The game guard. Also written to `~/.cache/claude-config/game-deferred.log`. |
 
 ## Proving the openers
 
-`open-streak.sh [n=10] [firefox|page]` tests the openers. For each app it does this n times:
+On a Mac, `test/evaluator-tools.sh --live` runs a whole two-item evaluation with the installed tools: a file page, then a terminal item, each shown after a written answer, then the terminal put back and the run's Firefox ended. It opens windows beside your terminal for about 40 seconds. Without `--live` the same script checks the tools against a stand-in `osascript` and Firefox and opens nothing; CI runs that form.
+
+On Windows, `open-streak.sh [n=10] [firefox|page]` tests the openers. For each app it does this n times:
 
 1. It opens a token file hidden. `page` builds a token `.md` through `file-page.sh` first and opens that page in Firefox.
 2. It shows the window at `1030 0 1530 1400`.
@@ -65,8 +92,8 @@ Each window is on screen, on top, for a few seconds at the right of the display,
 
 `plans/EVAL.md` quotes three lines per item and one for the whole eval.
 
-- The `hidden:` line says how long the window could have been visible before it was hidden. 0 ms means never.
+- The `hidden:` line says how long the window could have been visible before it was hidden. 0 ms means never. On a Mac it ends in `(deferred)`: the window did not exist yet.
 - `elapsed` says how long the item took to show after your answer.
-- `no-flash: PASS` says no window came on screen before its question.
+- `no-flash: PASS` says no window came on screen before its question. On a Mac the line is `no-flash: not measured (macOS)`.
 
 Back to [Workflow](Workflow).

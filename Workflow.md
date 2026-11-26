@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-11-25 | planner=f151b403341e, worker=d4497544e3ec, evaluator=b8724e8db5d6, USAGE=0af1839bb98c -->
+<!-- Last synced: 2026-11-25 | planner=f151b403341e, worker=d4497544e3ec, evaluator=b8cc4540cdee, USAGE=0af1839bb98c -->
 # The workflow: planner, worker, evaluator
 
 Three agents run one after another from your project folder. An agent is a Claude Code session with a fixed set of instructions. The agents pass notes through files in `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -132,7 +132,7 @@ Files are shown as pages in Firefox, and VS Code is never opened. [How the Evalu
 
 > EVAL.md quotes, for EVERY item, its `hidden:`
 >    line, its `elapsed N s (answer -> shown)` line and its `question emitted ... (shown -> question N s)` line verbatim, next to its
->    criterion, and the `no-flash: PASS|FAIL (...)` line once, on the line after the verdict.
+>    criterion, and the `no-flash: ...` line once, as printed, on the line after the verdict.
 
 The other page explains each line. You answer `Works`, `Doesn't work`, `Not what I meant` or your own words, and EVAL.md quotes them as typed.
 

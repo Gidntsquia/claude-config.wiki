@@ -69,7 +69,7 @@ The `defer-artifact` mod (`mods/defer-artifact/`, Claude Code 2.1.293+) keeps th
 - `statusline.sh` draws the status line in the gruvbox colors from my starship prompt, with a different color for each model. `./install.sh --statusline plane` swaps in a plane mascot with easter eggs, and `bash ~/.claude/statusline.sh --preview plane` shows every one.
 - With `--terminal`, new terminal tabs open tmux with 4 panes in your projects folder and the starship prompt. On WSL that is the Windows Terminal profile for your distro, in JetBrainsMono Nerd Font, with Windows Terminal kept at 18% volume after reboots. On macOS it is an iTerm2 "Claude tmux" profile.
 - `--default-profile` also makes it the profile new windows open with.
-- On WSL the install also links `wsl/local-tools/`, scripts Claude uses to open, place, screenshot and close Windows windows.
+- The install links the evaluator's tools into `~/.claude/local-tools/`: `local-tools/common/` on every computer, plus `local-tools/wsl/` on WSL or `local-tools/macos/` on a Mac. They are the scripts the evaluator uses to open, place and close the windows it shows you. On a Mac they use Firefox (Safari when it is not installed, with fewer features).
 
 ## Install notes
 
