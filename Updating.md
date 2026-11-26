@@ -10,7 +10,7 @@ Claude finds your clone, tells you what changed, pulls the release, runs `./inst
 
 ## What 1.3 adds
 
-1.3 improves the planner, worker and evaluator loop by adding three core features to it: run-agent, phone modes and the usage guard. 1.3 is a release candidate for now, so the sentence above installs v1.2.1 until 1.3 is published.
+1.3 improves the planner, worker and evaluator loop by adding three core features to it: run-agent, phone modes and the usage guard.
 
 - run-agent is now a main part of the workflow: each agent ends with the `/run-agent` line that starts the next one in the same tmux pane.
 - Phone modes let you run the loop from your phone, with each item sent as a picture in the chat.
