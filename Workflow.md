@@ -124,7 +124,7 @@ On the desktop the evaluator opens every item before it asks anything, each one 
 
 After you answer, each item is shown with one question, and the next item comes only after you answer. With `evaluator "phone"` nothing opens on the desktop, and each item comes as a picture in the chat.
 
-Files are shown as pages in Firefox, and VS Code is never opened. [How the Evaluator Opens Items](How-The-Evaluator-Opens-Items) has the rest.
+Files are shown as pages in Firefox (on a Mac, as text inside your terminal), and VS Code is never opened. [How the Evaluator Opens Items](How-The-Evaluator-Opens-Items) has the rest.
 
 ### What it records about the opens
 

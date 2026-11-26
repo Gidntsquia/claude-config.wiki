@@ -19,24 +19,33 @@ So no app needed the fallback of opening as a tab in your own window. The tool a
 
 ### On a Mac
 
-The openers only write the item down. They print `hidden: <id> 0 0 <title> (deferred)` or `opened <Title> id=<id> (deferred)` and open nothing, so there is nothing to hide. The window is opened at its show:
+The openers only write the item down. They print `hidden: <id> 0 0 <title> (deferred)` or `opened <Title> id=<id> (deferred)` and open nothing, so there is nothing to hide. The item is opened at its show, inside the terminal you already have. Your iTerm2 window is never moved or resized, so it can stay full screen, and no Firefox or Safari is started.
 
-- Web items open in one Firefox that belongs to the run: `firefox -new-instance -profile <state dir>/ff`, with the first-run pages off. Your own Firefox is a different instance and is never scripted, moved or closed. A window is touched only while its name still holds the item's title.
-- Terminal items open as an iTerm2 window running `tmux attach -t <Title>`, or a Terminal.app window when iTerm2 is not installed.
-- The terminal takes the left 51% of the main display below the menu bar and the item takes the rest. The keyboard goes back to the terminal, and the line is `shown: <id> <title> L T W H`.
-- The old item closes at each show. `evshow.sh end` puts the terminal back where it was and ends the run's Firefox by its process id.
-- The proof picture is a headless-Firefox picture of the item at its shown size. For a terminal item it is the pane's text (`tmux capture-pane`) as a file page.
-- `evshow.sh noflash` prints `no-flash: not measured (macOS)`: no window exists before its show, so there is nothing to time.
+A file or terminal item is shown in one of three ways, and the show line ends in the one used: `shown: <id> <title> mode=<mode>`.
 
-The Mac tools use bash 3.2, `osascript` and `python3` only. They need no Accessibility or Screen Recording permission. The first show makes macOS ask once whether your terminal may control Firefox (and iTerm2); answer Allow.
+| Mode | What you see | How it is opened | How it is closed |
+|---|---|---|---|
+| `tmux` | A tmux pane on the right half of the evaluator's pane | `tmux split-window -h -d`, 50% | `tmux kill-pane` on its pane id |
+| `iterm` | An iTerm2 split pane on the right of the session | iTerm2 `split vertically` of the session whose tty is tmux's `#{client_tty}` | The item's process is ended and that one session closed |
+| `tab` | A new iTerm2 tab, left selected | iTerm2 `create tab` in the same window | The same as `iterm` |
 
-Without `/Applications/Firefox.app` the item opens in Safari and the show prints `browser: Safari (Firefox recommended: full features)`. A file page is opened with `open -a Safari`, because Safari will not load a local file from AppleScript. The window is then found by its title, and only when it holds that one page: a page Safari added as a tab to a window of yours is never moved or closed. A found window is placed and closed by id like a Firefox one. If Safari does not answer AppleScript within 10 seconds, or the page has no window of its own, the line is `shown: safari unplaced <title>` and the page is yours to close. Safari takes no picture either way.
+- A terminal item runs `env -u TMUX tmux attach -t <Title>`. A file page shows its source file in `less -R`, opened at the first line of the range you were sent (`q` is not needed: the evaluator closes it).
+- The modes rotate inside one run: the first file or terminal item uses `tmux`, the second `iterm`, the third `tab`, then `tmux` again. When a run used more than one, the evaluator's last question asks which you want to keep. `EVSHOW_MAC_MODE=tmux|iterm|tab` in the environment fixes one mode for the run.
+- A web page (`http(s)` URL or `.html` file) is handed to `open`, so it lands in your default browser: `shown: <id> <title> mode=browser`. The tools never script or close it; the page is yours to close. Web items do not count in the rotation.
+- If iTerm2 is not installed or not running, or `osascript` errors or stays silent for 10 seconds, the show prints `mode <mode> failed: <its text>` and shows the item in `tmux` mode. If tmux fails too the line is `not shown: tmux: <its text>`, exit 1.
+- The item before closes at each show. `evshow.sh end` closes the open item and prints `now unchanged`: the terminal was never moved, so there is nothing to put back.
+- No picture is taken: `evshow.sh path shown` prints `no picture (macOS)`. The proof is the `shown:` line and your answer.
+- `evshow.sh noflash` prints `no-flash: not measured (macOS)`: nothing exists before its show, so there is nothing to time.
 
-Measured on a 1440x900 Mac, 2026-11-25: the first item, with the run's Firefox starting cold, was on screen 6.8 s after the show started. A terminal item after it took 5.4 s. With Firefox off the lookup path, Safari starting cold showed a file page in 4 s.
+In `tab` mode the new tab covers the evaluator's tab. Look at the item, then switch back (Cmd+Shift+[) to answer.
+
+The Mac tools use bash 3.2, `tmux`, `osascript` and `python3` only. They need no Accessibility or Screen Recording permission. The first `iterm` or `tab` show may make macOS ask once whether your terminal may control iTerm2; answer Allow. Without iTerm2 (`./install.sh --check` prints `WARN iTerm2 not installed: tmux pane mode only`) every item is a tmux pane.
+
+Measured on this Mac, 2026-11-26, iTerm2 3.7 full screen: an iTerm2 split was up 0.6 to 1.4 s after the show started.
 
 ## Files are shown as pages in Firefox
 
-VS Code is never opened. A `.md`, log, text or source file is turned into one self-contained HTML page by `file-page.sh "<path>" [A-B]` and opened in Firefox like any other item.
+VS Code is never opened. A `.md`, log, text or source file is turned into one self-contained HTML page by `file-page.sh "<path>" [A-B]` and opened in Firefox like any other item. On a Mac the same commands run, but the show opens the page's source file in `less -R` inside the terminal (see On a Mac above), so a `.md` is read as its text.
 
 - A `.md` is rendered: headings, lists, tables, code blocks, links and images. Relative links and images resolve against the file's folder.
 - Any other file is plain monospace text with line numbers. `A-B` shows only those lines under their real numbers.
@@ -66,16 +75,17 @@ Every failed open prints one line that names its cause, and the evaluator retrie
 | `not shown: window <HWND> would overlap terminal <HWND> (...); it stays hidden` | 1 | The terminal lies over the item's place and could not be moved. `evshow.sh` moves a maximized terminal to its place first. |
 | `not shown: window <HWND> opened as '<title>' now shows '<other title>' (another page was opened in it)` | 1 | A link clicked elsewhere loaded into the hidden window. The window is left alone and the item is reopened. |
 | `not shown: show started <time> did not finish within 100s (Windows did not run the helper)` | 1 | `evshow.sh wait` waited for a show that had started. Before this line it prints `wait: show started <time> is still running after 8s ...` and keeps waiting, so a slow start is not reopened as a second window. |
-| `not shown: osascript: <its text>` | 1 | Mac. macOS refused or did not answer, for example the Automation permission was denied or its prompt was left open. The text is macOS's own. |
-| `not opened: <its text>` | 1 | Mac, `term-open.sh`. The terminal app refused AppleScript. |
-| `not captured: ...` | 1 | Mac, `screen-capture.sh`. A whole-screen picture needs the Screen Recording permission, which the tools do not ask for. The item's own picture is the proof. |
+| `mode <mode> failed: <its text>` | 0 | Mac. iTerm2 is missing or not running, or `osascript` refused or did not answer within 10 s (for example the Automation prompt was left open). The item is then shown as a tmux pane, and the `shown:` line follows. |
+| `not shown: tmux: <its text>` | 1 | Mac. The tmux pane could not be opened either, for example the evaluator is not running inside tmux. |
+| `not opened: <its text>` | 1 | Mac, `term-open.sh`. tmux could not make the item's session. |
+| `not captured: ...` | 1 | Mac, `screen-capture.sh`. A picture needs the Screen Recording permission, which the tools do not ask for. The `shown:` line and your answer are the proof. |
 | `refused: window <id> was not opened by this session` | 1 | A window id the session never gave out. The window is left alone. |
 | `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` found 0 or 2+ windows, or `win.sh me` found none. Of 2+ terminals holding its marker, `me` takes the foreground one, else the topmost, and adds `me: took <HWND> of <N>`. |
 | `not hidden: a full-screen game is running` | 3 | The game guard. Also written to `~/.cache/claude-config/game-deferred.log`. |
 
 ## Proving the openers
 
-On a Mac, `test/evaluator-tools.sh --live` runs a whole two-item evaluation with the installed tools: a file page, then a terminal item, each shown after a written answer, then the terminal put back and the run's Firefox ended. It opens windows beside your terminal for about 40 seconds. Without `--live` the same script checks the tools against a stand-in `osascript` and Firefox and opens nothing; CI runs that form.
+On a Mac, `test/evaluator-tools.sh --live` (run it in tmux inside iTerm2) runs a whole three-item evaluation with the installed tools: a file as a tmux pane, a terminal item as an iTerm2 split, a file as an iTerm2 tab, each shown after a written answer and closed at the next. It checks that the window's bounds did not change. It opens those three in your terminal for a few seconds each. Without `--live` the same script checks the tools against a stand-in `tmux`, `osascript` and `open` and opens nothing; CI runs that form.
 
 On Windows, `open-streak.sh [n=10] [firefox|page]` tests the openers. For each app it does this n times:
 
@@ -90,9 +100,10 @@ Each window is on screen, on top, for a few seconds at the right of the display,
 
 ## What EVAL.md records about the opens
 
-`plans/EVAL.md` quotes three lines per item and one for the whole eval.
+`plans/EVAL.md` quotes four lines per item and one for the whole eval.
 
 - The `hidden:` line says how long the window could have been visible before it was hidden. 0 ms means never. On a Mac it ends in `(deferred)`: the window did not exist yet.
+- The `shown:` line says where the item was put: its place on screen, or on a Mac `mode=tmux`, `mode=iterm`, `mode=tab` or `mode=browser`.
 - `elapsed` says how long the item took to show after your answer.
 - `no-flash: PASS` says no window came on screen before its question. On a Mac the line is `no-flash: not measured (macOS)`.
 
