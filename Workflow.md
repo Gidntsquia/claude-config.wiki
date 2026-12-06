@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-11-18 | planner=f151b403341e, worker=d4497544e3ec, evaluator=b8724e8db5d6, USAGE=2a9c65f11940 -->
+<!-- Last synced: 2026-12-06 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=386fdca4a3b7, USAGE=45f67b51af9d -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -131,7 +131,7 @@ After you answer, `evshow.sh` brings the first item on screen and its question f
 
 The page is a snapshot: it is built anew for every open. A `.md` that exists on GitHub still opens as its GitHub URL.
 
-**When an item does not open.** Every failed open prints one line that names its cause, and the evaluator retries twice with a fresh title. If the third open fails too it opens nothing else: it quotes the line in that item's question together with the item's path or URL, and goes on to the next item. While a full-screen game runs it retries nothing and gives you the path with the game line.
+**When an item does not open.** Every failed open prints one line that names its cause, and the evaluator retries twice with a fresh title. If the third open fails too it opens nothing else: it quotes the line in that item's question together with the item's path or URL, and goes on to the next item. A running game does not stop an open: the item is put on screen all the same.
 
 | Line | Exit | Meaning |
 |---|---|---|
@@ -146,7 +146,7 @@ The page is a snapshot: it is built anew for every open. A `.md` that exists on 
 | `not shown: window <HWND> opened as '<title>' now shows '<other title>' (another page was opened in it)` | 1 | a link clicked elsewhere loaded into the hidden window; the window is left alone, the item is reopened |
 | `not shown: show started <time> did not finish within 100s (Windows did not run the helper)` | 1 | `evshow.sh wait` waited for a show that had started; before this line it prints `wait: show started <time> is still running after 8s ...` and keeps waiting, so a slow start is not reopened as a second window |
 | `not found: N windows hold '<title>': HWND\|cloaked\|title; ...` | 1 | `win.sh find` found 0 or 2+ windows, or `win.sh me` found none (of 2+ terminals holding its marker, `me` takes the foreground one, else the topmost, and adds `me: took <HWND> of <N>`) |
-| `not hidden: a full-screen game is running` | 3 | game guard; also written to `~/.cache/claude-config/game-deferred.log` |
+| `not hidden: a full-screen game is running` | 3 | only when the helper was run with `GAME_GUARD=refuse` (by default it opens while a game runs); also written to `~/.cache/claude-config/game-deferred.log` |
 
 `open-streak.sh [n=10] [firefox|page]` proves the openers: per app it opens a token file hidden (`page` builds a token `.md` through `file-page.sh` first and opens that page in Firefox), shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, page 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so). The test windows let mouse clicks through to the window underneath, so it can run while you use the screen.
 
