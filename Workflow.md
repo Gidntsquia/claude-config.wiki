@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-07 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=40a45dc4888a, USAGE=45f67b51af9d -->
+<!-- Last synced: 2026-12-07 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=1cb222a7860e, USAGE=45f67b51af9d -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -48,7 +48,7 @@ Each finding longer than a line goes under its own heading in `plans/research/<s
 
 **What it writes.** `plans/PLAN.md` (and `plans/` into `.gitignore`), plus `plans/research/` when it researched. Old plans go to `plans/archive/`.
 
-> PLAN.md: `# Spec: <one line>`; `## Ask` (the idea and the user's answers, verbatim); `## What
+> PLAN.md: `# Spec: <one line>`; `## Ask` (the idea and the user's answers, verbatim as option labels or the user's typed words, without the option descriptions, then any `Open:` lines;
 
 **What it never does.** It writes no code and changes no file outside `plans/` and `.gitignore`:
 
@@ -150,11 +150,11 @@ The page is a snapshot: it is built anew for every open. A `.md` that exists on 
 
 `open-streak.sh [n=10] [firefox|page]` proves the openers: per app it opens a token file hidden (`page` builds a token `.md` through `file-page.sh` first and opens that page in Firefox), shows it at `1030 0 1530 1400`, checks place, title, cloak state and that the content area is painted, and closes it. One line per open (`open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`), last line `streak: firefox 10/10 shown, page 10/10 shown`, exit 0 only at n/n. Each window is on screen, on top, for a few seconds at the right of the display: run it while you are not using that part of the screen (a window you minimize or cover fails stage `show`, and says so). The test windows let mouse clicks through to the window underneath, so it can run while you use the screen.
 
-**What the evaluator records about the opens.** `plans/EVAL.md` quotes three lines per item and one for the whole eval:
+**What the evaluator records about the opens.** `plans/EVAL.md` quotes four lines per item and one for the whole eval:
 
 > EVAL.md quotes, for EVERY item, its `hidden:`
->    line, its `elapsed N s (answer -> shown)` line and its `question emitted ... (shown -> question N s)` line verbatim, next to its
->    criterion, and the `no-flash: PASS|FAIL (...)` line once, on the line after the verdict.
+>    line, its `shown:` line, its `elapsed N s (answer -> shown)` line and its `question emitted ... (shown -> question N s)` line
+>    verbatim, next to its criterion, and the `no-flash: ...` line once, as printed, on the line after the verdict.
 
 The `hidden:` line says how long the window could have been visible before it was hidden (0 ms means never), `elapsed` how long the item took to show after your answer, and `no-flash: PASS` that no window came on screen before its question.
 
@@ -168,10 +168,9 @@ Its first lines are a title with the date and the spec's title, then:
 
 Small changes you ask for during the eval are added to the spec and go to the worker; big ones go back to the planner:
 
-> **Small: you amend the spec and send it to the worker.** The user has already said what they
-> want, you can state it as one or two observable behaviors, and it needs no research and at most
-> one AskUserQuestion. A colour, a label, a layout fix, a missing control, a bug, a check that
-> should exist.
+> **Small (sort first; if unsure, ask the user which): you amend the spec and send it to the worker.** The user has said what they
+> want, you can state it as one or two observable behaviors, and it needs no research and at most one AskUserQuestion (a colour, a
+> label, a layout fix, a missing control, a bug, a check that should exist).
 
 > **Big: the planner handles it.** A redesign, new feature or mode, a change to what done means,
 > anything needing facts verified or several questions, or more than about five amendments.
