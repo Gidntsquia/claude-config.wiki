@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-09 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=e68858a8efb8, USAGE=45f67b51af9d -->
+<!-- Last synced: 2026-12-09 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=e67b32425b7e, USAGE=45f67b51af9d -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -154,7 +154,7 @@ The page is a snapshot: it is built anew for every open. A `.md` that exists on 
 
 > EVAL.md quotes, for EVERY item, its `hidden:`
 >    line, its `shown:` line, its `elapsed N s (answer -> shown)` line and its `question emitted ... (shown -> question N s)` line
->    verbatim, next to its criterion, and the `no-flash: ...` line once, as printed, on the line after the verdict.
+>    verbatim, in the comment after its criterion, and the `no-flash: ...` line once, as printed, on the line after the verdict.
 
 The `hidden:` line says how long the window could have been visible before it was hidden (0 ms means never), `elapsed` how long the item took to show after your answer, and `no-flash: PASS` that no window came on screen before its question.
 
@@ -165,6 +165,14 @@ The answers are always `Works`, `Doesn't work` or `Not what I meant`, or your ow
 Its first lines are a title with the date and the spec's title, then:
 
 > Verdict: ship | rerun worker | replan
+
+The rest is written as screens, the way an unattended run's report is:
+
+> EVAL.md is written as screens, like an unattended run's report (`docs/report-style.md`): each heading starts a screen, the
+> screen's first line is `**Answer:**` and one plain sentence (its result, so a reader who stops there has it), and every line
+> under it is a full sentence with plain names.
+
+Before it ends, the evaluator runs `md2screens.py --check plans/EVAL.md`, which names any screen without its Answer and any line that is not a sentence. On the phone path it also sends you one picture per screen, each with a banner, the screen's title and its Answer.
 
 Small changes you ask for during the eval are added to the spec and go to the worker; big ones go back to the planner:
 
@@ -199,7 +207,7 @@ For "replan" the lines start the planner with `"Replan based on plans/EVAL.md"`.
 - `PLAN.md`: the spec. What to build and how to tell it is right. Written by the planner, amended (small changes) by the evaluator.
 - `research/`: the planner's research findings, one heading each, when it looked something up.
 - `WORKER_NOTES.md`: the worker's notes: each criterion met or not, how to launch the app, `## Denied`, and the `## Waiting` or `## Stopped at usage limit` sections a relaunched worker reads first.
-- `EVAL.md`: the verdict and what to fix next, in your words.
+- `EVAL.md`: the verdict and what to fix next, in your words, written as screens that each open with an Answer.
 - `archive/`: older plans and evals, moved aside when a new one is written.
 
 ## Keeping this page honest
