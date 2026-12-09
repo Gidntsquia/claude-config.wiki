@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-07 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=1cb222a7860e, USAGE=45f67b51af9d -->
+<!-- Last synced: 2026-12-08 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=8b85d69d0768, USAGE=45f67b51af9d -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
