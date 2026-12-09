@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-09 | planner=b9a8ba7dc6f2, worker=d4497544e3ec, evaluator=e67b32425b7e, USAGE=45f67b51af9d -->
+<!-- Last synced: 2026-12-09 | planner=efc3e08e9add, worker=cbc38383ef9f, evaluator=727893b9a5d3, USAGE=ed3899d52ba5 -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -20,15 +20,14 @@ Inside tmux the same steps run as `/run-agent` lines typed into the session that
 /run-agent worker "." in 2h      # scheduled: /run-agent jobs lists it, /run-agent cancel drops it
 ```
 
-Every agent ends with its next step as three lines you can copy. The worker's last message, for example:
+Every agent ends with its next step as two lines you can copy. The worker's last message, for example:
 
 ```
 Next, check this work with the evaluator here:
 /run-agent evaluator "."
-Without run-agent: claude --agent evaluator "."
 ```
 
-The first line says when to run it, the second is the `/run-agent` line for a tmux pane, and the third is the plain command for any other terminal. The agent name shows as `@planner`, `@worker` or `@evaluator` in the header so you can tell which one is running. If you want help while they run, keep `claude --agent helper` open in a second terminal.
+The first line says when to run it and the second is the `/run-agent` line for a tmux pane; in any other terminal, type `/exit` and then `claude --agent` with the same name and prompt (`claude --agent evaluator "."`). When you asked for the next agent or told the agent to keep going, it starts that agent itself with run-agent's `run` tool (`mcp__run-agent__run`), which replaces its pane; when in doubt it prints the two lines and stops, so you read its report first. The agent name shows as `@planner`, `@worker` or `@evaluator` in the header so you can tell which one is running. If you want help while they run, keep `claude --agent helper` open in a second terminal.
 
 The quoted lines below are copied from each agent's own file in `agents/`. The stamp at the top of this page records which versions they were copied from; the helper's `workflow_status` tool compares it with the live files and says "stale" when they drift.
 
@@ -54,15 +53,14 @@ Each finding longer than a line goes under its own heading in `plans/research/<s
 
 > output is the plan. The only files you create or change are `plans/PLAN.md`, files under `plans/research/` and `.gitignore`,
 
-**How it ends.** One line naming the file, then the three next-step lines for the worker:
+**How it ends.** One line naming the file, then the two next-step lines for the worker:
 
 ```
 Next, once the plan looks right, start the worker here:
 /run-agent worker "."
-Without run-agent: CLAUDE_CODE_SUBAGENT_MODEL=sonnet CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3 CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1 claude --agent worker "."
 ```
 
-The settings before `claude` in the last line keep the worker's subagents on Sonnet, three at a time; `/run-agent` adds them for you.
+`/run-agent` starts the worker with settings that keep its subagents on Sonnet, three at a time. If you told the planner to keep going, it starts the worker itself with the `run` tool.
 
 ## The worker (`agents/worker.md`)
 
@@ -91,7 +89,7 @@ The settings before `claude` in the last line keep the worker's subagents on Son
 
 **When only waiting is left.** If every open criterion needs time (a long run, a scrape), the worker schedules its own relaunch for when the result can first be read, appends a `## Waiting` section to `plans/WORKER_NOTES.md` (its heading carries the time in ET) saying what is running and when the relaunch fires, and ends with the `scheduled #N: ...` line run-agent printed. The relaunched worker reads that section first.
 
-**At the usage limit.** When your plan's usage runs out mid-task, the worker writes `Done:`, `In progress:` and `Next:` and pipes them to `run-agent.sh --handoff`. That adds a `## Stopped at usage limit` section to the notes and schedules a fresh worker for when the window resets; its last message is at most six lines with the three lines the script printed.
+**At the usage limit.** When your plan's usage runs out mid-task, the worker writes `Done:`, `In progress:` and `Next:` and pipes them to `run-agent.sh --handoff`. That adds a `## Stopped at usage limit` section to the notes and schedules a fresh worker for when the window resets; its last message is at most six lines with the `Note:`, `Commit:` and `Relaunch:` lines the script printed.
 
 **What it never does.**
 
@@ -100,13 +98,14 @@ The settings before `claude` in the last line keep the worker's subagents on Son
 It does not ask you for permission to do plan work, and its last message never ends on a question or an offer: `Permission questions about plan work are
 forbidden: the plan is assumed correct`.
 
-**How it ends.** Its last message says what is met (and lists anything not done with the command and error), then the three next-step lines for the evaluator:
+**How it ends.** Its last message says what is met (and lists anything not done with the command and error), then the two next-step lines for the evaluator:
 
 ```
 Next, check this work with the evaluator here:
 /run-agent evaluator "."
-Without run-agent: claude --agent evaluator "."
 ```
+
+If you told it to keep going, it starts the evaluator itself with the `run` tool instead.
 
 ## The evaluator (`agents/evaluator.md`)
 
@@ -188,21 +187,20 @@ Small changes you ask for during the eval are added to the spec and go to the wo
 > Scope: change nothing outside `plans/`: no installs, publishes, config edits, commits, pushes, `git pull`, fetch, checkout or other
 > change to the repo state (if the user asks for one, record it as an amendment or "User said"); long checks run in the background.
 
-**How it ends.** One line with the verdict, then the three next-step lines for what comes after it. For "rerun worker":
+**How it ends.** One line with the verdict, then the two next-step lines for what comes after it. For "rerun worker":
 
 ```
 Next, once the plan looks right, start the worker here:
 /run-agent worker "."
-Without run-agent: CLAUDE_CODE_SUBAGENT_MODEL=sonnet CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3 CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1 claude --agent worker "."
 ```
 
-For "replan" the lines start the planner with `"Replan based on plans/EVAL.md"`. For "ship" there is nothing left to run.
+For "replan" the lines start the planner with `"Replan based on plans/EVAL.md"`. For "ship" there is nothing left to run. If you told it to keep going, it starts the next agent itself with the `run` tool.
 
 ## The files in `plans/` (`agents/USAGE.txt`)
 
 > They talk through gitignored files in `plans/`.
-> Each one ends with its next step in three lines: a sentence saying when, the `/run-agent` line, and the
-> plain `claude --agent` line.
+> Each one ends with its next step in two lines: a sentence saying when, then the `/run-agent` line; told to
+> go on, it starts that agent itself with run-agent's `run` tool.
 
 - `PLAN.md`: the spec. What to build and how to tell it is right. Written by the planner, amended (small changes) by the evaluator.
 - `research/`: the planner's research findings, one heading each, when it looked something up.
