@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-12 | planner=0578e26b072c, worker=991273419754, evaluator=727893b9a5d3, USAGE=5ded999bc63c -->
+<!-- Last synced: 2026-12-16 | planner=c3384c06c66e, worker=991273419754, evaluator=727893b9a5d3, USAGE=6e0837c1b7e9 -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -36,22 +36,21 @@ The quoted lines below are copied from each agent's own file in `agents/`. The s
 **What it does.** You give it an idea in a sentence. It asks menu questions, four at a time, usually two rounds, and turns your answers into a spec. Picking the recommended option is always fine for a first project.
 
 > You turn a short app idea into `plans/PLAN.md`, a spec a worker builds from. The fastest way to find the picture in the user's head is to show
-> them concrete options and let them pick and correct, so you ask through menus.
+> them concrete options and let them pick and correct, so you ask through menus: every message to the user goes through AskUserQuestion, because plain text ends the session.
 
-**Research.** When a requirement rests on a fact the planner can't know (an API's limits, a file format, what a library supports), it hands a list of questions to the `researcher` subagent, at most three at once, and waits for their findings:
+**Research.** When the idea names something to look up, or a requirement rests on a fact the planner can't know (an API's limits, a file format, what a library supports, which approach others use), it hands lists of questions to `researcher` subagents: one per part the material splits into, all at once, as many as the ask needs. That happens before its first question whenever the folder has files or your idea names something to look up, and it sends another round while the findings leave gaps:
 
-> 4. Research, once, through the `researcher` subagent (Agent tool); you never look facts up
->    yourself beyond step 1's read.
+> 4. Research through the `researcher` subagent (the name the Agent tool starts it by), as "Research" below describes: before round 1 when the folder has files, `plans/EVAL.md` exists or the first message names something to look up, because without it the user's first answers have asked for research the menus could not give; and again while findings leave gaps.
 
 Each finding longer than a line goes under its own heading in `plans/research/<slug>.md`, and the spec's Facts section points at it in one sentence, so the worker can open the detail when it needs it.
 
 **What it writes.** `plans/PLAN.md` (and `plans/` into `.gitignore`), plus `plans/research/` when it researched. Old plans go to `plans/archive/`.
 
-> PLAN.md: `# Spec: <one line>`; `## Ask` (the idea and the user's answers, verbatim as option labels or the user's typed words, without the option descriptions, then any `Open:` lines;
+> - `## Ask`: the idea and the user's answers, verbatim as option labels or the user's typed words, with the option descriptions left in the menu; then any open items.
 
 **What it never does.** It writes no code and changes no file outside `plans/` and `.gitignore`:
 
-> output is the plan. The only files you create or change are `plans/PLAN.md`, files under `plans/research/` and `.gitignore`,
+> - Yours to create or change: `plans/PLAN.md`, files under `plans/research/` and `.gitignore`, plus the moves into `plans/archive/` in step 6.
 
 **How it ends.** One line naming the file, then the two next-step lines for the worker:
 
@@ -68,9 +67,11 @@ Next, once the plan looks right, start the worker here:
 
 > Build what `plans/PLAN.md` specifies. How is your call; the spec says what. Its `## Amendments`
 > section, if present, is part of the spec and wins over the text it replaces. If `plans/EVAL.md`
-> exists, fix what it lists first. Read `AGENTS.md` and `CLAUDE.md` before starting. Start: if
-> `plans/WORKER_NOTES.md` ends with a `## Stopped at usage limit` section, read it first and begin with
-> its Next line (the section stays in the file as history).
+> exists, fix what it lists first. Your turn ends
+> only when every acceptance criterion is met, or is blocked and carries the command you tried and
+> the error it gave.
+>
+> 2. If `plans/WORKER_NOTES.md` ends with a `## Stopped at usage limit` section, begin with its Next line.
 
 **You outrank the plan.** Anything you type to it while it works comes first:
 
