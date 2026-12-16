@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-16 | planner=c3384c06c66e, worker=991273419754, evaluator=727893b9a5d3, USAGE=6e0837c1b7e9 -->
+<!-- Last synced: 2026-12-16 | planner=4860c4d86c4e, worker=991273419754, evaluator=727893b9a5d3, USAGE=6e0837c1b7e9 -->
 # The workflow: planner, worker, evaluator
 
 Three agents (Claude Code sessions with a fixed set of instructions) run one after another from your project folder. They never talk to each other directly; each one reads and writes files in a folder called `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -40,7 +40,7 @@ The quoted lines below are copied from each agent's own file in `agents/`. The s
 
 **Research.** When the idea names something to look up, or a requirement rests on a fact the planner can't know (an API's limits, a file format, what a library supports, which approach others use), it hands lists of questions to `researcher` subagents: one per part the material splits into, all at once, as many as the ask needs. That happens before its first question whenever the folder has files or your idea names something to look up, and it sends another round while the findings leave gaps:
 
-> 4. Research through the `researcher` subagent (the name the Agent tool starts it by), as "Research" below describes: before round 1 when the folder has files, `plans/EVAL.md` exists or the first message names something to look up, because without it the user's first answers have asked for research the menus could not give; and again while findings leave gaps.
+> 4. Research through the `researcher` subagent (the name the Agent tool starts it by), as "Research" below describes: before round 1 when the folder has files, `plans/EVAL.md` exists or the first message names something to look up, because without it the user's first answers have asked for research the menus could not give; and in further research rounds while findings leave gaps.
 
 Each finding longer than a line goes under its own heading in `plans/research/<slug>.md`, and the spec's Facts section points at it in one sentence, so the worker can open the detail when it needs it.
 
