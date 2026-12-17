@@ -9,8 +9,8 @@ Run each one from a project root:
 ```
 claude --agent planner            # Turns what you ask for into plans/PLAN.md
 claude --agent worker             # Builds what PLAN.md specifies
-claude --agent evaluator "."      # Launches the result, asks you if it works, writes plans/EVAL.md
-claude --agent evaluator "phone"  # Same when you follow on your phone: pictures in the chat, no windows
+claude --agent evaluator "."      # Shows the result as cards, asks what happens next, ships on your word
+claude --agent evaluator "phone"  # Same when you follow on your phone: the cards as pictures in the chat, no windows
 claude --agent helper             # Guides a beginner through the planner, worker and evaluator
 claude --agent assistant          # Runs your tmux sessions from one chat
 claude --agent report-writer      # Writes the essay a study's data supports
@@ -19,7 +19,7 @@ claude --agent report-checker     # Second set of eyes on a report
 
 - The planner asks a few questions and writes a spec with the requirements and acceptance criteria. It doesn't decide how to build anything. When a requirement rests on a fact it can't know, up to three `researcher` subagents look it up and their findings go in `plans/research/`.
 - The worker builds the spec and follows what you tell it over what the plan says. It never ends a session on a question. When only time is left (a long run, a scrape) it schedules its own relaunch. At the usage limit it writes what's done and what's next and hands off to a fresh worker.
-- The evaluator runs the app and asks you whether it works. Small changes you ask for are added to the spec, and big ones are sent back to the planner. It never edits code. On the desktop it opens every item hidden first and shows each one only when it asks about it, so no window flashes up while you work.
+- The evaluator shows what was built as cards, each with a banner, a title, an Answer sentence and the evidence, then asks one question: ship it, back to the worker, back to the planner, or show more. Whatever you type is the verdict. On "ship" it commits and pushes in that session. Small changes you ask for are added to the spec, and big ones are sent back to the planner. It never edits code. On the desktop it opens one page of the cards beside your terminal, hidden until it is in place, so no window flashes up while you work.
 - Every agent ends with its next step in two lines: when to run it, and the `/run-agent` line.
 - The helper asks where you are in the workflow, then helps one step at a time. It answers only from the agent files, the wiki and the Claude Code docs, through a small MCP server in `helper-mcp/`.
 - The report-writer writes its essay in a storyteller's voice. Your ask is quoted first, then come one moment of the study as a scene, the "But" and the answer. Every figure is a sourced `{key}`. A report-checker subagent reads the essay once in the background, and the writer runs it itself. Both run on Opus at medium effort. `skills/write-report/SKILL.md` says when and how to call the writer.

@@ -69,13 +69,13 @@ If the worker is still asking you something, answer it. What you type wins. If i
 claude --agent evaluator "."
 ```
 
-Type `/exit` to leave the worker first, then run this. The evaluator asks `Ready for me to move windows and start?`. Answer Yes. It then opens the app in a window beside its question and asks whether it works. It moves windows on purpose so you can see both at once.
+Type `/exit` to leave the worker first, then run this. The evaluator checks the work, then shows you a set of cards: one that says how this works, one for each check in the plan, and one called "Worth a look" listing anything else it noticed. The cards open as one page beside the terminal. After the last card it asks one question: what happens next.
 
 ![The running app placed next to the evaluator's question](images/17-evaluator-beside-question.png)
 
-If you see only the terminal, the app window may be behind it. Look at the taskbar for a new browser window. If the evaluator says it could not open the app, answer "Doesn't work" and say so. That goes into `plans/EVAL.md` for the worker.
+If you see only the terminal, the page of cards may be behind it. Look at the taskbar for a new browser window. To try the app yourself, type "show me the app live" and the evaluator opens it beside the terminal and waits for your words.
 
-Answer honestly: "Works", "Doesn't work", or "Not what I meant". The evaluator writes your answers and a verdict to `plans/EVAL.md`. To read it, type `/exit`, then:
+Pick "Ship it", "Back to the worker", "Back to the planner" or "Show me more", or type what you think in your own words: what you type is the verdict. The evaluator carries it out and writes your words and a verdict to `plans/EVAL.md`. To read it, type `/exit`, then:
 
 ```
 head -20 plans/EVAL.md
@@ -93,7 +93,7 @@ If you see `No such file or directory`, the evaluator did not finish. Run `claud
 | `rerun worker` | Close, but some things need fixing. The list is in `plans/EVAL.md`. | `/exit`, then `claude --agent worker "."` again, then the evaluator again. |
 | `replan` | What you asked for changed in a big way. The evaluator ends with the planner command to run. | `/exit`, then `claude --agent planner "Replan based on plans/EVAL.md"`, and answer its questions. |
 
-Small changes you ask for during the evaluator's questions go into the spec under `## Amendments`. The worker picks them up on its next run.
+Small changes you ask the evaluator for go into the spec under `## Amendments`. The worker picks them up on its next run.
 
 ## 4. The files in `plans/`
 
@@ -102,7 +102,7 @@ Small changes you ask for during the evaluator's questions go into the spec unde
 | `plans/PLAN.md` | planner | The spec: the ask, the facts, the acceptance criteria. Amendments are added at the bottom by the evaluator. |
 | `plans/research/` | planner | Its research findings, one heading each, when it looked something up. |
 | `plans/WORKER_NOTES.md` | worker | Each criterion met or not, what it observed, how to launch the app, and `## Denied`. A relaunched worker reads its `## Waiting` or `## Stopped at usage limit` section first. |
-| `plans/EVAL.md` | evaluator | Your answers to each criterion, the verdict and what to fix next, in your words. Removed once a `ship` verdict is recorded in the worker's notes. |
+| `plans/EVAL.md` | evaluator | What each check showed, the verdict, what to fix next in your words, and a "Worth a look" list of optional things. Removed once a `ship` verdict is recorded in the worker's notes. |
 | `plans/archive/` | planner, evaluator | Older plans and evals, moved aside when a new one is written. |
 
 `plans/` is usually in `.gitignore`, so these files stay on your machine unless you choose to commit them.

@@ -1,14 +1,14 @@
 # How the Evaluator Opens Items
 
-The [Workflow](Workflow) page says what the evaluator does. This page has the detail of how it opens each item on the desktop: nothing on screen first, shown when its question is up. The evaluator runs the same commands on a Windows PC (WSL) and on a Mac. `install.sh` links the tools for the computer it runs on: `local-tools/common/` everywhere, plus `local-tools/wsl/` or `local-tools/macos/`.
+The [Workflow](Workflow) page says what the evaluator does. This page has the detail of how it opens a window on the desktop: the page of its cards, or an item you asked to see live. Nothing is on screen first; the window is shown once it is in place. The evaluator runs the same commands on a Windows PC (WSL) and on a Mac. `install.sh` links the tools for the computer it runs on: `local-tools/common/` everywhere, plus `local-tools/wsl/` or `local-tools/macos/`.
 
-## Nothing shows before its question
+## Nothing shows before it is in place
 
 Every item is opened through `win-app.sh --hidden`, or `term-open.sh` for a terminal.
 
 ### On Windows (WSL)
 
-A WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint. `win.sh show` brings it on screen only when the question is up. After you answer the readiness question, `evshow.sh` brings the first item on screen and its question follows within a few seconds.
+A WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint. `evshow.sh wait` brings it on screen beside your terminal, and `evshow.sh end` closes it after your answer.
 
 `flash-test.sh <firefox|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29:
 
@@ -46,7 +46,7 @@ Measured on this Mac, 2026-11-26, Firefox 161 beside a running Firefox: the wind
 
 `claude --agent evaluator "phone"` sends the same pictures as on the PC: 780 px wide (390 css px at 2x), a long page cut into `-p1`, `-p2`, ... parts of 780x1688 with the last one shorter. `phone-shot.sh` draws them with the installed Firefox, headless, on a scratch profile and a free port, over WebDriver BiDi with Python's standard library. No window appears, and that Firefox is killed before the tool exits. Chrome and Playwright are not used on a Mac.
 
-If Firefox.app is missing, its port does not answer in 20 seconds or it reports an error, the tool prints `phone-shot.sh: no picture: <reason>`, exits 1 and leaves no file. The evaluator then runs the same command once more after 5 seconds. If that fails too it sends you the error line, marks the item `not shown` in EVAL.md and goes on. It never makes the picture another way.
+If Firefox.app is missing, its port does not answer in 20 seconds or it reports an error, the tool prints `phone-shot.sh: no picture: <reason>`, exits 1 and leaves no file. The evaluator then runs the same command once more. If that fails too it draws a card that says in one sentence what could not be drawn, and goes on. It never makes the picture another way.
 
 ## Files are shown as pages in Firefox
 
@@ -66,13 +66,13 @@ The page is a snapshot, built anew for every open. A `.md` that exists on GitHub
 
 ## When an item does not open
 
-Every failed open prints one line that names its cause, and the evaluator retries twice with a fresh title. If the third open fails too it opens nothing else. It quotes the line in that item's question together with the item's path or URL, and goes on to the next item. While a full-screen game runs it retries nothing and gives you the path with the game line.
+Every failed open prints one line that names its cause, and the evaluator retries twice with a fresh title. If the third open fails too it opens nothing else. It quotes the line together with the item's path or URL, and adds it to the "Worth a look" list.
 
 | Line | Exit | Meaning |
 |---|---|---|
 | `not hidden: title not loaded within Ns (want '<t>'; hidden N window(s): ...)` | 1 | The page did not load under that title. |
 | `not opened: VS Code is retired; use file-page.sh "<path>"` | 2 | `win-app.sh code ...` in any mode. VS Code is never started, and the file is shown as a file page in Firefox. |
-| `not built: <reason>` | 1 | `file-page.sh` could not build the page (missing, a folder, unreadable, binary, bad line range). The evaluator quotes the line and gives the file's path in its question. |
+| `not built: <reason>` | 1 | `file-page.sh` could not build the page (missing, a folder, unreadable, binary, bad line range). The evaluator quotes the line and gives the file's path. |
 | `not hidden: <App> dialog: <its text>` | 1 | The app answered with a dialog. It is closed, never shown. |
 | `not <verb>: error: <message>` | 1 | A PowerShell error inside `winctl.ps1`. |
 | `not shown: blank window <HWND>` | 1 | The window holds no item (its title is only the app's name). |
@@ -104,13 +104,8 @@ It prints one line per open: `open 3 firefox: shown <HWND> 1030 0 1530 1400 titl
 
 Each window is on screen, on top, for a few seconds at the right of the display, so run it while you are not using that part of the screen. A window you minimize or cover fails stage `show`, and says so. The test windows let mouse clicks through to the window underneath, so the test can run while you use the screen.
 
-## What EVAL.md records about the opens
+## The cards
 
-`plans/EVAL.md` quotes four lines per item and one for the whole eval.
-
-- The `hidden:` line says how long the window could have been visible before it was hidden. 0 ms means never. On a Mac it ends in `(deferred)`: the window did not exist yet.
-- The `shown:` line says where the item was put: its place on screen, or on a Mac `mode=firefox` (`mode=browser` when Firefox could not be used).
-- `elapsed` says how long the item took to show after your answer.
-- `no-flash: PASS` says no window came on screen before its question. On a Mac the line is `no-flash: not measured (macOS)`.
+Each card is drawn by `phone-shot.sh <out> card <label> <title> <answer> [png|html|md|tmux <source>] [K/N]`: a navy banner with the label and "K of N", the title, a bold Answer sentence, then the source. A picture is at most 780x1688, one phone screen; a longer source goes on in further cards with the same banner. `phone-shot.sh <out> set <label> <png>...` writes the one page that holds a set of cards for the desk and prints `page: <html path>|<title>`.
 
 Back to [Workflow](Workflow).

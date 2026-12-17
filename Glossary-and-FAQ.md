@@ -6,8 +6,8 @@
 - Claude Code: a program that runs in the terminal. You tell it what you want in plain words, and it reads, writes and runs code for you.
 - Agent: a Claude Code session with a fixed set of instructions and a fixed job. Here there are eight. Planner, worker, evaluator and helper run the main loop. Researcher, report-writer, report-checker and assistant do side jobs. `claude --agent <name>` starts one.
 - Spec: the written description of what to build and how to tell it is right. The planner writes it to `plans/PLAN.md`.
-- Acceptance criterion: one checkable sentence in the spec, e.g. "the total updates as you type". The worker builds until each is met, and the evaluator checks each one.
-- Verdict: the evaluator's result in `plans/EVAL.md`. It is `ship` (done), `rerun worker` (fix what is listed), or `replan` (go back to the planner).
+- Acceptance criterion: one checkable sentence in the spec, e.g. "the total updates as you type". The worker builds until each is met. The evaluator shows a card for each of the plan's `## Done when` checks.
+- Verdict: the evaluator's result in `plans/EVAL.md`. It is `ship` (the evaluator commits and pushes), `rerun worker` (fix what is listed), or `replan` (go back to the planner). You give it by picking a next step or typing your own words.
 - `plans/`: the folder the agents use to pass notes to each other. It holds `PLAN.md`, `WORKER_NOTES.md`, `EVAL.md`, and `archive/`. Git ignores it on purpose.
 - Token: the unit the AI reads and writes text in, roughly three-quarters of a word. You pay by tokens, in both directions.
 - Context window: everything the AI can see right now, which is its instructions, your messages, its replies and the files it read. It has a fixed size and it is re-sent with every message.
@@ -57,7 +57,7 @@ Type `/exit`, then `claude --agent worker "."` again. It reads `plans/EVAL.md` f
 
 ### The evaluator said "replan".
 
-Run `claude --agent planner "Replan based on plans/EVAL.md"`. The planner carries over what was unmet and what you said. (evaluator.md step 8; planner.md step 1.)
+Run `claude --agent planner "Replan based on plans/EVAL.md"`. The planner carries over what was unmet and what you said. (evaluator.md "Acting on the answer"; planner.md step 1.)
 
 ### It asked me for permission, should I say yes?
 
@@ -73,11 +73,11 @@ The agents' shared notebook. It holds `PLAN.md` (the spec), `WORKER_NOTES.md` (w
 
 ### How do I change something small?
 
-For a colour, a label or a bug, tell the evaluator when it asks. It adds an `## Amendments` entry to `PLAN.md` and the verdict is rerun worker. You can also tell the worker directly while it runs, because what you type to it wins over the plan. (evaluator.md "Small"; worker.md "Who you answer to".)
+For a colour, a label or a bug, tell the evaluator when it asks. It adds an `## Amendments` entry to `PLAN.md` and the verdict is rerun worker. You can also tell the worker directly while it runs, because what you type to it wins over the plan. (evaluator.md "Acting on the answer"; worker.md "Who you answer to".)
 
 ### How do I change something big?
 
-For a redesign or a new feature, tell the evaluator. It records your words and gives the verdict replan. Then run `claude --agent planner "Replan based on plans/EVAL.md"`. (evaluator.md "Big".)
+For a redesign or a new feature, tell the evaluator. It records your words and gives the verdict replan. Then run `claude --agent planner "Replan based on plans/EVAL.md"`. (evaluator.md "Acting on the answer".)
 
 ### What does the planner's menu mean?
 

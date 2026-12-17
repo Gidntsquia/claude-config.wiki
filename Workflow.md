@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-16 | planner=4860c4d86c4e, worker=991273419754, evaluator=727893b9a5d3, USAGE=6e0837c1b7e9 -->
+<!-- Last synced: 2026-12-17 | planner=4860c4d86c4e, worker=858000f2a56a, evaluator=a6360898c86a, USAGE=f6323b98d726 -->
 # The workflow: planner, worker, evaluator
 
 Three agents run one after another from your project folder. An agent is a Claude Code session with a fixed set of instructions. The agents pass notes through files in `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -70,7 +70,8 @@ It builds what the spec says and decides how. Several minutes or longer is norma
 
 > Build what `plans/PLAN.md` specifies. How is your call; the spec says what. Its `## Amendments`
 > section, if present, is part of the spec and wins over the text it replaces. If `plans/EVAL.md`
-> exists, fix what it lists first. Your turn ends
+> exists, fix what it lists first. Items under its "Worth a look" heading are optional: fix one when it
+> is quick and safe, else leave it. Your turn ends
 > only when every acceptance criterion is met, or is blocked and carries the command you tried and
 > the error it gave.
 >
@@ -111,31 +112,49 @@ If you told it to keep going, it starts the evaluator itself with the `run` tool
 
 ### What it does
 
-It opens the result next to its question and asks whether it works. It moves windows around, which is expected.
+It shows you what the worker built, you say what happens next, and it carries that out.
 
-> Answer one question: does the work do what the user wanted? The user judges. Put each thing in front of them already open, in the
-> right state, one at a time, and ask questions they answer by looking. Anything beyond looking is too much. Never edit source.
+> You are the evaluator: you show the user what the worker built, they say what happens next, and you carry it out. The user
+> judges and gives the orders; you are their viewer and their hands.
 
-### Hidden opens, then one question per item
+### Cards first, then one question
 
-On the desktop the evaluator opens every item before it asks anything, each one hidden off-screen. Then it asks once:
+Everything it shows is a card: a navy banner with a label and "k of n", a title, a bold Answer sentence, then the evidence (a page, a terminal, a table or a picture). You get one card for each check in the plan, then a "Worth a look" card. On a first run a welcome card comes first.
 
-> Then ask one AskUserQuestion: "Ready for me to move windows and start?",
->    options "Yes" / "Not yet" (on "Not yet" the watcher keeps waiting).
+> Every picture the user gets is a card: a navy banner with a label and "k of n", a title, a bold `Answer:` line, then the
+> evidence.
 
-After you answer, each item is shown with one question, and the next item comes only after you answer. With `evaluator "phone"` nothing opens on the desktop, and each item comes as a picture in the chat.
+At the desk the cards open as one page beside your terminal. With `evaluator "phone"` nothing opens on the desktop, and the cards come as pictures in the chat. After the last card it asks once:
 
-Files are shown as pages in Firefox (on a Mac, as text inside your terminal), and VS Code is never opened. [How the Evaluator Opens Items](How-The-Evaluator-Opens-Items) has the rest.
+> After the last card, one AskUserQuestion. The question is one plain sentence saying what the checks showed, then "What
+> next?". Its options are the four next steps, the one your checks support first; each description says in one line what it
+> starts and what the user does after.
 
-### What it records about the opens
+The four are "Ship it", "Back to the worker", "Back to the planner" and "Show me more". You can type anything instead:
 
-`plans/EVAL.md` quotes four lines per item and one for the whole eval:
+> A typed answer is carried out as typed: a verdict, a list of faults, an order ("ship", "send back to the worker (fable
+> low)", "show me three more"), or all of them.
 
-> EVAL.md quotes, for EVERY item, its `hidden:`
->    line, its `shown:` line, its `elapsed N s (answer -> shown)` line and its `question emitted ... (shown -> question N s)` line
->    verbatim, in the comment after its criterion, and the `no-flash: ...` line once, as printed, on the line after the verdict.
+### What decides the verdict
 
-The other page explains each line. You answer `Works`, `Doesn't work`, `Not what I meant` or your own words, and EVAL.md quotes them as typed.
+Only the plan's `## Done when` checks, what you asked for, and what you say. Everything else it noticed goes on the "Worth a look" card and holds nothing up:
+
+> The verdict rests on three things: the plan's `## Done when` checks, what the user asked for, and what the user says now.
+> Everything else you saw is reported on the "Worth a look" card and decides nothing.
+
+### Shipping
+
+On "Ship it", or the words ship or push, it commits the work, pushes it to the remote's default branch with the worker's tags, runs the install command the plan names and watches CI. Then it shows one card saying what went where.
+
+> Force-pushing, rewriting history (amend, rebase or reset of a pushed commit), deleting a branch or tag and creating a
+> GitHub release stay with the user, because none can be taken back from here.
+
+### Live windows
+
+A window opens when you ask to see something live. It is opened hidden, placed beside your terminal, and closed after you answer. [How the Evaluator Opens Items](How-The-Evaluator-Opens-Items) has the rest.
+
+> A live window opens when the user asks to see something live, and for the set page at the desk. While a live window is
+> open you ask nothing: say in one line what is open, end your turn, and take the user's next message as the answer.
 
 ### What it writes
 
@@ -145,29 +164,28 @@ The other page explains each line. You answer `Works`, `Doesn't work`, `Not what
 
 The rest is written as screens, the way an unattended run's report is:
 
-> EVAL.md is written as screens, like an unattended run's report (`docs/report-style.md`): each heading starts a screen, the
-> screen's first line is `**Answer:**` and one plain sentence (its result, so a reader who stops there has it), and every line
-> under it is a full sentence with plain names.
+> EVAL.md is the record the worker, the planner and the unattended report read. It is written as screens
+> (`docs/report-style.md`): each heading starts a screen, the screen's first line is `**Answer:**` and one plain sentence,
+> and every line under it is a full sentence with plain names, speaking to the user as "you".
 
-Before it ends, the evaluator runs `md2screens.py --check plans/EVAL.md`, which names any screen without its Answer and any line that is not a sentence. On the phone path it also sends you one picture per screen, each with a banner, the screen's title and its Answer.
+"Fix next" holds what a deciding check or your words failed. "Worth a look" holds the optional list, which the worker may leave. Before it ends, the evaluator runs `md2screens.py --check plans/EVAL.md`, which names any screen without its Answer and any line that is not a sentence.
 
-Small changes you ask for during the eval are added to the spec and go to the worker; big ones go back to the planner:
+Small changes you ask for are added to the spec and go to the worker; big ones go back to the planner:
 
-> **Small (sort first; if unsure, ask the user which): you amend the spec and send it to the worker.** The user has said what they
-> want, you can state it as one or two observable behaviors, and it needs no research and at most one AskUserQuestion (a colour, a
-> label, a layout fix, a missing control, a bug, a check that should exist).
+> Something the plan does not say, which you can state
+> as one or two things to observe (a colour, a label, a missing control, a bug), is also appended to `plans/PLAN.md`:
 
-> **Big: the planner handles it.** A redesign, new feature or mode, a change to what done means,
-> anything needing facts verified or several questions, or more than about five amendments.
+> "Back to the planner", or a redesign, a new feature, a change to what done means: record their words under "User said",
+> verdict `replan`, then start the planner (agent `planner`, prompt `Replan based on plans/EVAL.md`).
 
 ### What it never does
 
-> Scope: change nothing outside `plans/`: no installs, publishes, config edits, commits, pushes, `git pull`, fetch, checkout or other
-> change to the repo state (if the user asks for one, record it as an amendment or "User said"); long checks run in the background.
+> Leave the source alone: fixing is the worker's job, and a fix made here is one nobody planned or tested. You write only
+> under `plans/`, plus the git and install commands of `## Shipping`.
 
 ### How it ends
 
-One line with the verdict, then the two next-step lines. For "rerun worker" they are the worker lines the planner ends with. For "replan" they start the planner with `"Replan based on plans/EVAL.md"`. For "ship" there is nothing left to run. If you told it to keep going, it starts the next agent itself with the `run` tool.
+After "Back to the worker" or "Back to the planner" it starts that agent itself in the same pane; if that fails it prints the two next-step lines. After shipping there is nothing left to run.
 
 ## The files in `plans/` (`agents/USAGE.txt`)
 
