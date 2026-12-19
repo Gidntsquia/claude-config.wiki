@@ -54,6 +54,7 @@ usage-guard (`hooks/usage-guard/`, Claude Code 2.1.296+) stops a worker's expens
 
 ## Skills
 
+- `/code-cleanup` plans a cleanup of a project's code. You type it in `claude --agent planner`, it has the code read for the faults AI agents leave, asks one round of questions and writes the plan for the worker.
 - `/restore-sessions` reopens the Claude Code sessions a Windows Update restart or WSL stop killed, each in its own tmux pane.
 - `review-skill` audits a SKILL.md for correctness, edge cases, and token use.
 - `test-speedup` sets up parallel runs and fast/slow tiers for a slow test suite.
