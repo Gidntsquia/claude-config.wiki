@@ -10,12 +10,7 @@ Every item is opened through `win-app.sh --hidden`, or `term-open.sh` for a term
 
 A WinEvent hook catches the new window at creation and moves it off-screen with no taskbar button before its first paint. `evshow.sh wait` brings it on screen beside your terminal, and `evshow.sh end` closes it after your answer.
 
-`flash-test.sh <firefox|wt> 20` launches an app 20 times under a ~35 fps screen capture and counts frames in which anything flashed. Measured 2026-10-29:
-
-- firefox: `frames: 0 over 20 launches, max hide 16 ms`
-- wt: `frames: 0 over 20 launches, max hide 16 ms`
-
-So no app needed the fallback of opening as a tab in your own window. The tool also prints "taskbar frames" for wt. Those are the active-button highlight of whatever window had focus as it fades. No new button appears.
+Measured 2026-10-29 under a ~35 fps screen capture, 20 launches each of Firefox and Windows Terminal showed no frame in which the window flashed; hiding one took at most 16 ms. So no app needed the fallback of opening as a tab in your own window.
 
 ### On a Mac
 
@@ -92,17 +87,6 @@ Every failed open prints one line that names its cause, and the evaluator retrie
 ## Proving the openers
 
 On a Mac, `test/evaluator-tools.sh --live` runs a whole three-item evaluation with the installed tools: a file, a terminal item and a web page, each shown in a separate Firefox after a written answer and closed at the next. It checks that one Firefox of the run is alive at a time, that none and no profile is left at the end, and that your own Firefox and every iTerm2 window are as they were. It opens a Firefox window for a few seconds per item. Without `--live` the same script checks the tools against a stand-in Firefox, `tmux` and `open` and opens no window; it also makes real phone pictures with headless Firefox when Firefox.app is installed. CI runs that form.
-
-On Windows, `open-streak.sh [n=10] [firefox|page]` tests the openers. For each app it does this n times:
-
-1. It opens a token file hidden. `page` builds a token `.md` through `file-page.sh` first and opens that page in Firefox.
-2. It shows the window at `1030 0 1530 1400`.
-3. It checks place, title, cloak state and that the content area is painted.
-4. It closes the window.
-
-It prints one line per open: `open 3 firefox: shown <HWND> 1030 0 1530 1400 title-ok cloaked=0 nonblank 41.2%` or `open 3 firefox: FAIL <stage>: <reason>`. The last line is `streak: firefox 10/10 shown, page 10/10 shown`, and the exit code is 0 only at n/n.
-
-Each window is on screen, on top, for a few seconds at the right of the display, so run it while you are not using that part of the screen. A window you minimize or cover fails stage `show`, and says so. The test windows let mouse clicks through to the window underneath, so the test can run while you use the screen.
 
 ## The cards
 
