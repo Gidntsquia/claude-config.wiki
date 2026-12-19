@@ -40,7 +40,7 @@ claude --agent report-checker     # Second set of eyes on a report
 
 The assistant runs your tmux sessions from one chat. It reports where each project is, starts an agent in a free pane, answers a waiting session, closes or retiles panes, and schedules runs.
 
-Its agent file, MCP server (seven tools) and guard hook all live in `assistant/` (`assistant.md`, `mcp/server.py`, `hooks/guard.py`). They are outside `agents/`, so the assistant is not installed for every folder. It starts only in a project whose `.claude/agents/assistant.md` is a link to `assistant/assistant.md`:
+Its agent file, MCP server (seven tools) and guard hook all live in `assistant/` (`assistant.md`, `mcp/server.py` with its modules beside it, `hooks/guard.py`). They are outside `agents/`, so the assistant is not installed for every folder. It starts only in a project whose `.claude/agents/assistant.md` is a link to `assistant/assistant.md`:
 
 ```
 ln -s <clone>/assistant/assistant.md <project>/.claude/agents/assistant.md
