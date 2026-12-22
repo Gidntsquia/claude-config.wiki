@@ -2,7 +2,7 @@
 
 This is section 5 of [Setting Up Claude Code](Setting-Up-Claude-Code). It starts with Claude Code installed and signed in, and a project folder at `~/my-first-app`.
 
-The agents (planner, worker, evaluator, helper and four more) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them.
+The agents (planner, worker, evaluator, helper and nine more) live in this repo. Installing it links them into `~/.claude` so every `claude` session can find them.
 
 You need git, and `git --version` tells you whether it is installed. macOS offers to install it. On Linux use your package manager. On Windows, [Setting Up WSL](Setting-Up-WSL) section 4 installs it. (source: the repo's [README](https://github.com/Gidntsquia/claude-config#readme) and `install.sh`)
 

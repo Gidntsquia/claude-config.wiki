@@ -50,7 +50,7 @@ The guard hook stops it from closing your own panes or answering an evaluator's 
 
 ## usage-guard
 
-usage-guard (`hooks/usage-guard/`, Claude Code 2.1.296+) stops a worker's expensive launches before they run. The limits are 2 headless `claude` runs at once, 3 subagents at once and 30 launches a day per project. The worker sees its count, and `guard status`, `guard allow 2h` and `guard usage` let you check or lift it.
+usage-guard (`hooks/usage-guard/`, Claude Code 2.1.296+) counts a worker's expensive launches. It stops more than 2 headless `claude` runs or 3 subagents at once. A launch past 30 a day per project, or past the worker's launch plan, asks you with a Yes/No prompt. The worker sees its count, and `guard status`, `guard allow 2h` and `guard usage` let you check or lift it.
 
 ## Skills
 

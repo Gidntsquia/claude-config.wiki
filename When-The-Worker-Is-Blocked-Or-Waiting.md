@@ -12,7 +12,7 @@ A step counts as blocked only with the command it ran and the error it got. When
 
 ## usage-guard
 
-A hook counts the worker's expensive launches. The limits are 2 headless `claude` runs at once, 3 subagents at once and 30 launches a day per project. After each launch the worker sees a line like `usage-guard: 5/30 used today, 25 left`. A blocked launch ends with the smaller command to run in its place. You check or lift the limit with `guard status`, `guard allow 2h` and `guard usage`.
+A hook counts the worker's expensive launches. It stops more than 2 headless `claude` runs or 3 subagents at once, and a blocked launch ends with the smaller command to run in its place. Before its first launch the worker writes a launch plan in its notes. A launch past that plan or past 30 a day per project, a direct `claude -p` on opus or fable, and an edit of a guarded file ask you with a Yes/No prompt. A scheduled worker is refused with the `guard allow` line you can run. After each launch the worker sees a line like `usage-guard: 5/30 used today, 25 left`, with a warning at 24 and at 29. You check or lift the limit with `guard status`, `guard allow 2h` and `guard usage`.
 
 ## When only waiting is left
 
@@ -20,6 +20,6 @@ Sometimes every open criterion needs time, such as a long run or a scrape. The w
 
 ## At the usage limit
 
-When your plan's usage runs out mid-task, the worker writes `Done:`, `In progress:` and `Next:` and pipes them to `run-agent.sh --handoff`. That adds a `## Stopped at usage limit` section to the notes and schedules a fresh worker for when the window resets. Its last message is at most six lines with the three lines the script printed.
+When your plan's usage runs out mid-task, the worker writes `Done:`, `In progress:` and `Next:` and pipes them to `run-agent.sh --handoff`. That adds a `## Stopped at usage limit` section to the notes and schedules a fresh worker for when the window resets. Its last message is at most six lines with the `Note:`, `Commit:` and `Relaunch:` lines the script printed.
 
 Back to [Workflow](Workflow).

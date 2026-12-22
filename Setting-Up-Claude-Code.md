@@ -110,7 +110,7 @@ Type `/exit` (or press `Ctrl + D` twice) to leave Claude Code and get back to th
 
 ## 5. Install this config repo
 
-The agents (planner, worker, evaluator, helper and four more) live in this repo. This section moved to its own page: [Install This Config Repo](Install-This-Config-Repo). Do it now, then come back for section 6.
+The agents (planner, worker, evaluator, helper and nine more) live in this repo. This section moved to its own page: [Install This Config Repo](Install-This-Config-Repo). Do it now, then come back for section 6.
 
 ## 6. Permissions and safety
 

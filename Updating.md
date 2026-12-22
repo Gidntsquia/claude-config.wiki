@@ -70,17 +70,17 @@ Move the folder, then run `./install.sh` from the new path. The installer points
 
 ## What no test covers
 
-The tests are `test/install-scenarios.sh`, `skills/run-agent/scripts/test.sh`, `test/real-usage.sh`, `test/docker-install.sh`, `test/iterm2-live.sh`, and the install workflow on ubuntu, macOS, Windows and in a Docker container. They run in throwaway homes on machines with no screen and no login. Four things are out of their reach, and UPDATING.md gives the check to run by hand for each:
+The tests are one command, `test/run`, and the install workflow runs it on ubuntu, macOS, Windows, WSL and in a Docker container. They run in throwaway homes on machines with no screen and no login. Four things are out of their reach, and UPDATING.md gives the check to run by hand for each:
 
 - The live login token and real usage numbers. The tests read a fake Keychain item and get a 401 from the usage API.
 - Sleep, wake or a reboot while a run is scheduled. The tests never suspend the machine.
 - A Keychain dialog in a GUI session. A CI runner cannot show one. The tests only prove every throwaway home has its own keychain and the real search list is unchanged.
-- iTerm2 showing the profile. The macOS job opens iTerm2 with its preferences read from the clone, runs the update, and checks the preferences file and the profile file (`test/iterm2-live.sh`). It does not look at the Settings window.
+- iTerm2 showing the profile. The macOS job opens iTerm2 with its preferences read from the clone, runs the update, and checks the preferences file and the profile file (`test/iterm2.bats`). It does not look at the Settings window.
 
 ## If something looks wrong
 
 - `./install.sh --check` prints one `PASS`, `FAIL` or `SKIP` line per item. A `FAIL` line names what to fix, and running `./install.sh` again fixes most of them.
-- To go back: `git -C ~/.claude-config checkout v1.2.1` (or the version you had), then `./install.sh`.
+- To go back: `git -C ~/.claude-config checkout v1.3.1` (or the version you had), then `./install.sh`.
 - The update never runs `git reset --hard`, `git clean` or a forced push, so it has no step that discards your work.
 
 Next: [Context Trimming](Context-Trimming) lists what v1.3.0 turns off by default and how to turn each item back on.

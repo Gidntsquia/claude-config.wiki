@@ -86,7 +86,7 @@ Every failed open prints one line that names its cause, and the evaluator retrie
 
 ## Proving the openers
 
-On a Mac, `test/evaluator-tools.sh --live` runs a whole three-item evaluation with the installed tools: a file, a terminal item and a web page, each shown in a separate Firefox after a written answer and closed at the next. It checks that one Firefox of the run is alive at a time, that none and no profile is left at the end, and that your own Firefox and every iTerm2 window are as they were. It opens a Firefox window for a few seconds per item. Without `--live` the same script checks the tools against a stand-in Firefox, `tmux` and `open` and opens no window; it also makes real phone pictures with headless Firefox when Firefox.app is installed. CI runs that form.
+The test `smoke evaluator-tools: the Mac tools open a file and a terminal as pages in a Firefox of their own` in `test/tools.bats` checks the Mac tools against a stand-in Firefox, `tmux` and `open` and opens no window. `test/run` runs it on Linux and macOS, and so does CI. `smoke phone-mac-tool` drives the phone-picture tool against a stand-in Firefox the same way. No test opens a real Firefox window on a Mac: the first evaluator run on your Mac is that check.
 
 ## The cards
 
