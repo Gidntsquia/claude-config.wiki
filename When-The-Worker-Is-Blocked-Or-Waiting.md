@@ -12,7 +12,7 @@ A step counts as blocked only with the command it ran and the error it got. When
 
 ## usage-guard
 
-A hook counts the worker's expensive launches. It stops more than 2 headless `claude` runs or 3 subagents at once, and a blocked launch ends with the smaller command to run in its place. Before its first launch the worker writes a launch plan in its notes. A launch past that plan or past 30 a day per project, a direct `claude -p` on opus or fable, and an edit of a guarded file ask you with a Yes/No prompt. A scheduled worker is refused with the `guard allow` line you can run. After each launch the worker sees a line like `usage-guard: 5/30 used today, 25 left`, with a warning at 24 and at 29. You check or lift the limit with `guard status`, `guard allow 2h` and `guard usage`.
+A hook counts the worker's expensive launches. It stops more than 2 headless `claude` runs or 3 subagents at once, and a blocked launch ends with the smaller command to run in its place. Before its first launch the worker writes a launch plan in its notes. A launch past that plan or past 30 a day per project, a direct `claude -p` on opus or fable, and an edit of a guarded file are refused too, each with the `guard allow` line you can run in your own terminal. Nothing asks Yes/No and nothing waits for you: a refusal ends that one call, the worker notes it under `## Waiting on you` in its notes and goes on with the rest. Reading the guard's files, a worktree's own copy of the guard, and a script that makes its own home folder are not stopped. After each launch the worker sees a line like `usage-guard: 5/30 used today, 25 left`, with a warning at 24 and at 29. You check or lift the limit with `guard status`, `guard allow 2h` and `guard usage`.
 
 ## When only waiting is left
 
