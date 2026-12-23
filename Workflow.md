@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-19 | planner=4860c4d86c4e, worker=00b71c9db7ff, evaluator=77ff3a275ca3, USAGE=f6323b98d726 -->
+<!-- Last synced: 2026-12-23 | planner=5c3e9a75137c, worker=5e6b3a35cd8d, evaluator=77ff3a275ca3, USAGE=79b975339806 -->
 # The workflow: planner, worker, evaluator
 
 Three agents run one after another from your project folder. An agent is a Claude Code session with a fixed set of instructions. The agents pass notes through files in `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -26,18 +26,18 @@ The header shows `@planner`, `@worker` or `@evaluator`, so you can tell which ag
 
 ### What it does
 
-You give it an idea in a sentence. It asks menu questions, four at a time, usually two rounds, and turns your answers into a spec.
+You give it an idea in a sentence. It asks menu questions, up to four at a time, usually two rounds, and turns your answers into a spec. The questions are about your goals, your taste and how you would tell the result is right. Small details go into the spec as "(worker's choice)".
 
 > You turn a short app idea into `plans/PLAN.md`, a spec a worker builds from. The fastest way to find the picture in the user's head is to show
 > them concrete options and let them pick and correct, so you ask through menus: every message to the user goes through AskUserQuestion, because plain text ends the session.
 
 ### Research
 
-When the idea names something to look up, or a requirement rests on a fact the planner can't know (such as an API's limits), it hands lists of questions to `researcher` subagents: one per part the material splits into, all at once, as many as the ask needs. That happens before its first question whenever the folder has files or your idea names something to look up, and it sends another round while the findings leave gaps:
+When the idea names something to look up, or a requirement rests on a fact the planner can't know (such as an API's limits), it hands lists of questions to `researcher` subagents: one per open question or part the material splits into, all at once, as many as the ask needs. How to build a thing is never the planner's guess: a researcher looks for who has done it before and how it went, and the spec names that precedent or says none was found. That happens before its first question whenever the folder has files or your idea names something to look up, and it sends another round while the findings leave gaps:
 
-> 4. Research through the `researcher` subagent (the name the Agent tool starts it by), as "Research" below describes: before round 1 when the folder has files, `plans/EVAL.md` exists or the first message names something to look up, because without it the user's first answers have asked for research the menus could not give; and in further research rounds while findings leave gaps.
+> 4. Research through the `researcher` subagent (the name the Agent tool starts it by), as "Research" below describes: before round 1 when the folder has files, `plans/EVAL.md` exists or the first message names something to look up, because without it the user's first answers have asked for research the menus could not give; before any round that would offer an approach; and in further research rounds while findings leave gaps.
 
-Each finding longer than a line goes under its own heading in `plans/research/<slug>.md`, and the spec's Facts section points at it.
+Each researcher writes its findings to its own `plans/research/<slug>.md`, and the spec's Facts section points at them.
 
 ### What it writes
 
@@ -49,7 +49,7 @@ Each finding longer than a line goes under its own heading in `plans/research/<s
 
 It writes no code and changes no file outside `plans/` and `.gitignore`:
 
-> - Yours to create or change: `plans/PLAN.md`, files under `plans/research/` and `.gitignore`, plus the moves into `plans/archive/` in step 6.
+> - Yours to create or change: `plans/PLAN.md` and `.gitignore`, plus the moves into `plans/archive/` in step 6. The files under `plans/research/` are written by the researchers.
 
 ### How it ends
 
