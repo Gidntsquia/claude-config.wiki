@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-23 | planner=0c6f72d5fd81, worker=995a9cca423e, evaluator=77ff3a275ca3, USAGE=f6323b98d726 -->
+<!-- Last synced: 2026-12-23 | planner=0c6f72d5fd81, worker=0616be84e938, evaluator=77ff3a275ca3, USAGE=f6323b98d726 -->
 # The workflow: planner, worker, evaluator
 
 Three agents run one after another from your project folder. An agent is a Claude Code session with a fixed set of instructions. The agents pass notes through files in `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
