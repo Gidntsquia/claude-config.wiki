@@ -17,7 +17,7 @@ claude --agent report-writer      # Writes the essay a study's data supports
 claude --agent report-checker     # Second set of eyes on a report
 ```
 
-- The planner asks a few questions and writes a spec with the requirements and acceptance criteria. It doesn't decide how to build anything. When a requirement rests on a fact it can't know, or the plan needs an approach, `researcher` subagents look it up, find who has done it before, and write what they find in `plans/research/`.
+- The planner asks a few questions and writes a spec with the requirements and acceptance criteria. It doesn't decide how to build anything. When a requirement rests on a fact it can't know, up to three `researcher` subagents look it up and their findings go in `plans/research/`.
 - The worker builds the spec and follows what you tell it over what the plan says. It never ends a session on a question. When only time is left (a long run, a scrape) it schedules its own relaunch. At the usage limit it writes what's done and what's next and hands off to a fresh worker.
 - The evaluator shows what was built as cards, each with a banner, a title, an Answer sentence and the evidence, then asks one question: ship it, back to the worker, back to the planner, or show more. Whatever you type is the verdict. On "ship" it commits and pushes in that session. Small changes you ask for are added to the spec, and big ones are sent back to the planner. It never edits code. On the desktop it opens one page of the cards beside your terminal, hidden until it is in place, so no window flashes up while you work.
 - Every agent ends with its next step in two lines: when to run it, and the `/run-agent` line.
