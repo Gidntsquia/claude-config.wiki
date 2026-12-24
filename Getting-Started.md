@@ -69,11 +69,11 @@ If the worker is still asking you something, answer it. What you type wins. If i
 claude --agent evaluator "."
 ```
 
-Type `/exit` to leave the worker first, then run this. The evaluator checks the work, then shows you a set of cards: one that says how this works, one for each check in the plan, and one called "Worth a look" listing anything else it noticed. The cards open as one page beside the terminal. After the last card it asks one question: what happens next.
+Type `/exit` to leave the worker first, then run this. The evaluator checks the work, then shows you a set of cards: one that says how this works, one for each check in the plan, and one called "Worth a look" listing anything else it noticed. The cards come as pictures in the chat (phone mode, the default); started as `evaluator "desktop"` they also open as one page beside the terminal. After the last card it asks one question: what happens next.
 
 ![The running app placed next to the evaluator's question](images/17-evaluator-beside-question.png)
 
-If you see only the terminal, the page of cards may be behind it. Look at the taskbar for a new browser window. To try the app yourself, type "show me the app live" and the evaluator opens it beside the terminal and waits for your words.
+In desktop mode, if you see only the terminal, the page of cards may be behind it. Look at the taskbar for a new browser window. To try the app yourself, type "show me the app live" and the evaluator opens it beside the terminal and waits for your words.
 
 Pick "Ship it", "Back to the worker", "Back to the planner" or "Show me more", or type what you think in your own words: what you type is the verdict. The evaluator carries it out and writes your words and a verdict to `plans/EVAL.md`. To read it, type `/exit`, then:
 
