@@ -1,4 +1,4 @@
-<!-- Last synced: 2026-12-23 | planner=d66a82cb26f1, worker=995a9cca423e, evaluator=77ff3a275ca3, USAGE=b721267d9207 -->
+<!-- Last synced: 2026-12-23 | planner=e756b805331a, worker=30e9c8a7cf4b, evaluator=d633c4241c72, USAGE=91c402e7392c -->
 # The workflow: planner, worker, evaluator
 
 Three agents run one after another from your project folder. An agent is a Claude Code session with a fixed set of instructions. The agents pass notes through files in `plans/`, which git ignores on purpose. You start each one yourself, in a fresh session, with one command.
@@ -124,7 +124,7 @@ Everything it shows is a card: a navy banner with a label and "k of n", a title,
 > Every picture the user gets is a card: a navy banner with a label and "k of n", a title, a bold `Answer:` line, then the
 > evidence.
 
-At the desk the cards open as one page beside your terminal. With `evaluator "phone"` nothing opens on the desktop, and the cards come as pictures in the chat. After the last card it asks once:
+The evaluator starts in phone mode: the cards come as pictures in the chat and nothing opens on the desktop unless you ask to be shown a card. With `evaluator "desktop"` the cards also open as one page beside your terminal. After the last card it asks once:
 
 > After the last card, one AskUserQuestion. The question is one plain sentence saying what the checks showed, then "What
 > next?". Its options are the four next steps, the one your checks support first; each description says in one line what it
@@ -153,7 +153,7 @@ On "Ship it", or the words ship or push, it commits the work, pushes it to the r
 
 A window opens when you ask to see something live. It is opened hidden, placed beside your terminal, and closed after you answer. [How the Evaluator Opens Items](How-The-Evaluator-Opens-Items) has the rest.
 
-> A live window opens when the user asks to see something live, and for the set page at the desk. While a live window is
+> A live window opens when the user asks to see something live or to be shown a card, and for the set page in desktop mode. While a live window is
 > open you ask nothing: say in one line what is open, end your turn, and take the user's next message as the answer.
 
 ### What it writes

@@ -39,7 +39,7 @@ Measured on this Mac, 2026-11-26, Firefox 161 beside a running Firefox: the wind
 
 ### Phone pictures on a Mac
 
-`claude --agent evaluator "phone"` sends the same pictures as on the PC: 780 px wide (390 css px at 2x), a long page cut into `-p1`, `-p2`, ... parts of 780x1688 with the last one shorter. `phone-shot.sh` draws them with the installed Firefox, headless, on a scratch profile and a free port, over WebDriver BiDi with Python's standard library. No window appears, and that Firefox is killed before the tool exits. Chrome and Playwright are not used on a Mac.
+`claude --agent evaluator "."` (phone mode, the default; `"desktop"` in the launch prompt turns it off) sends the same pictures as on the PC: 780 px wide (390 css px at 2x), a long page cut into `-p1`, `-p2`, ... parts of 780x1688 with the last one shorter. `phone-shot.sh` draws them with the installed Firefox, headless, on a scratch profile and a free port, over WebDriver BiDi with Python's standard library. No window appears, and that Firefox is killed before the tool exits. Chrome and Playwright are not used on a Mac.
 
 If Firefox.app is missing, its port does not answer in 20 seconds or it reports an error, the tool prints `phone-shot.sh: no picture: <reason>`, exits 1 and leaves no file. The evaluator then runs the same command once more. If that fails too it draws a card that says in one sentence what could not be drawn, and goes on. It never makes the picture another way.
 

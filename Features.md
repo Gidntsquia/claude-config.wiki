@@ -9,8 +9,8 @@ Run each one from a project root:
 ```
 claude --agent planner            # Turns what you ask for into plans/PLAN.md
 claude --agent worker             # Builds what PLAN.md specifies
-claude --agent evaluator "."      # Shows the result as cards, asks what happens next, ships on your word
-claude --agent evaluator "phone"  # Same when you follow on your phone: the cards as pictures in the chat, no windows
+claude --agent evaluator "."        # Shows the result as cards (pictures in the chat, no windows: phone mode, the default), asks what happens next, ships on your word
+claude --agent evaluator "desktop"  # Same at the desk: the cards also open as one page beside your terminal
 claude --agent helper             # Guides a beginner through the planner, worker and evaluator
 claude --agent assistant          # Runs your tmux sessions from one chat
 claude --agent report-writer      # Writes the essay a study's data supports

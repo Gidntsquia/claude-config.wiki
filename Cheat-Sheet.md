@@ -6,8 +6,8 @@ idea  >  planner  >  PLAN.md  >  worker  >  app + WORKER_NOTES.md  >  evaluator 
 
 claude --agent planner "<your idea>"                    menu questions, writes plans/PLAN.md
 claude --agent worker "."                               builds the app, writes plans/WORKER_NOTES.md
-claude --agent evaluator "."                            cards, one question, ships on your word   
-claude --agent evaluator "phone"                        the same cards as pictures in the chat
+claude --agent evaluator "."                            cards as pictures in the chat (phone mode, the default), one question, ships on your word
+claude --agent evaluator "desktop"                      the same, and the cards open as one page beside your terminal
 claude --agent worker "."                               when EVAL.md says: rerun worker
 claude --agent planner "Replan based on plans/EVAL.md"  when EVAL.md says: replan
 claude --agent assistant                                runs your tmux sessions: status, launch, send, close, retile
